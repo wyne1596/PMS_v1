@@ -1,28 +1,18 @@
+// Read-only maintenance request view: progress, who reported it, who is working on it, and the other details.
+// The layout is in MaintenanceDetailForm.Designer.cs; this file fills it in.
+
 #nullable disable
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
-using System;
 using System.Globalization;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
-    /// <summary>
-    /// One maintenance request, read-only: progress, who reported it, who is working on it,
-    /// and the other details.
-    /// The layout is in MaintenanceDetailForm.Designer.cs; this file fills it in.
-    ///
-    ///   using (var f = new MaintenanceDetailForm(reportId))
-    ///   {
-    ///       if (!f.Found) return;          // the request was deleted
-    ///       f.ShowDialog(this.FindForm());
-    ///   }
-    /// </summary>
     public partial class MaintenanceDetailForm : Form
     {
         private readonly int reportId;
 
-        /// <summary>False when the request no longer exists.</summary>
+        // False when the request no longer exists
         public bool Found { get; private set; }
 
         public MaintenanceDetailForm(int reportId)
@@ -32,7 +22,7 @@ namespace PMS_v1.Pages
             Found = ShowRequest();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private static string Str(object value)
         {
             return value == null || value is DBNull ? string.Empty : value.ToString();
@@ -53,7 +43,7 @@ namespace PMS_v1.Pages
             return more.Length == 0 ? name : name + " (" + more + ")";
         }
 
-        // ---------- View ----------
+        // View
         private bool ShowRequest()
         {
             using (var conn = Db.GetConnection())

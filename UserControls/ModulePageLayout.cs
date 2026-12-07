@@ -1,20 +1,10 @@
-using System.Runtime.CompilerServices;
+// Layout helpers shared by the module pages: metrics row, standard table style, and grid corner clipping.
 
 namespace PMS_v1.UserControls
 {
     internal static class ModulePageLayout
     {
-        private static readonly ConditionalWeakTable<Control, RoundedPanel> ActionSurfaces = new();
-        private const int ActionGap = 14;
-        private const int MinimumSearchWidth = 120;
-        private const int MinimumFilterWidth = 96;
-        private const int MaximumFilterWidth = 150;
-        private const int MinimumActionWidth = 110;
-        private const int MaximumActionWidth = 172;
-        private const int ActionHeight = 40;
-        private const int SearchAndFilterHeight = 34;
-
-        // Same metrics sizing as the Dashboard: 154px row minus 3px margin above and below = 148px cards.
+        // Height of the metrics (stat card) row, same as the Dashboard: 154px row minus 3px margin above and below = 148px cards
         internal const int MetricsRowHeight = 154;
 
         internal static void ApplyStandardLayout(
@@ -53,14 +43,14 @@ namespace PMS_v1.UserControls
             pageLayout.ResumeLayout(true);
         }
 
-        // Lets a page with its own table (the Dashboard) use exactly the same metrics row as the module pages.
+        // Lets a page with its own table (the Dashboard) use the same metrics row as the module pages
         internal static void ApplyMetricsRow(TableLayoutPanel pageLayout, int rowIndex, TableLayoutPanel metrics)
         {
             pageLayout.RowStyles[rowIndex] = new RowStyle(SizeType.Absolute, MetricsRowHeight);
             LayoutMetricCards(metrics);
         }
 
-        // Equal-width columns, cards fill their cell, 15px outer / 7px inner gaps (as on the Dashboard).
+        // Equal-width columns, cards fill their cell, 15px outer / 7px inner gaps (as on the Dashboard)
         private static void LayoutMetricCards(TableLayoutPanel metrics)
         {
             metrics.SuspendLayout();
@@ -87,8 +77,7 @@ namespace PMS_v1.UserControls
             metrics.ResumeLayout(true);
         }
 
-        // Same table look as Billing / Payment / Maintenance / Leasing. One place for every page,
-        // including the light-blue chosen row, so a page does not need to call GridHelper.ShowSelection.
+        // Standard table look for every page, including the light-blue chosen row (no need to call GridHelper.ShowSelection)
         internal static void ApplyStandardGridStyle(DataGridView grid)
         {
             grid.AutoGenerateColumns = false;
@@ -129,45 +118,13 @@ namespace PMS_v1.UserControls
             };
         }
 
-        // Draws the rounded status pill used on the other pages' STATUS column.
-        internal static void AttachStatusBadge(DataGridView grid, string columnName)
-        {
-            grid.CellPainting += (sender, e) =>
-            {
-                if (e.RowIndex < 0 || e.ColumnIndex != grid.Columns[columnName].Index)
-                    return;
-
-                e.Paint(e.CellBounds, DataGridViewPaintParts.All & ~DataGridViewPaintParts.ContentForeground);
-
-                string status = Convert.ToString(e.FormattedValue) ?? string.Empty;
-                Font font = e.CellStyle.Font ?? grid.Font;
-                Size textSize = TextRenderer.MeasureText(status, font);
-                int badgeWidth = Math.Min(e.CellBounds.Width - 8, textSize.Width + 14);
-                int badgeHeight = Math.Min(24, e.CellBounds.Height - 8);
-                var badgeBounds = new Rectangle(
-                    e.CellBounds.Left + (e.CellBounds.Width - badgeWidth) / 2,
-                    e.CellBounds.Top + (e.CellBounds.Height - badgeHeight) / 2,
-                    badgeWidth,
-                    badgeHeight);
-
-                using (var badge = new SolidBrush(Color.FromArgb(218, 237, 248)))
-                    e.Graphics.FillRectangle(badge, badgeBounds);
-
-                TextRenderer.DrawText(e.Graphics, status, font, badgeBounds,
-                    Color.FromArgb(45, 93, 120),
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-                e.Handled = true;
-            };
-        }
-
-        // For DataGridViews: fills the rounded panel and clips the grid corners so the header follows the curve.
+        // For DataGridViews: fills the rounded panel and clips the grid corners so the header follows the curve
         internal static void FitGridToRoundedPanel(RoundedPanel panel, DataGridView grid)
         {
             panel.Padding = Padding.Empty;
             grid.Dock = DockStyle.Fill;
 
-            // Tables that add their columns in code get header text aligned with the cells under it.
-            // (The Dashboard defines its columns in the designer, so it is left as it is.)
+            // Tables that add their columns in code get header text aligned with the cells (the Dashboard defines its columns in the designer, so it is left alone)
             if (grid.Columns.Count == 0)
                 grid.ColumnAdded += (_, e) => AlignHeaderWithCells(e.Column);
 
@@ -193,7 +150,7 @@ namespace PMS_v1.UserControls
             ClipCorners();
         }
 
-        // Header text uses the same alignment and padding as the cells below it.
+        // Header text uses the same alignment and padding as the cells below it
         private static void AlignHeaderWithCells(DataGridViewColumn column)
         {
             DataGridView? grid = column.DataGridView;
@@ -206,96 +163,6 @@ namespace PMS_v1.UserControls
                 ? own.Alignment : body.Alignment;
             column.HeaderCell.Style.Padding = own.Padding != Padding.Empty
                 ? own.Padding : body.Padding;
-        }
-
-        internal static void LayoutActions(Control actionRow, Control search, Control filter, Control action)
-        {
-            ConfigureActionControls(search, filter, action);
-
-            int width = actionRow.ClientSize.Width;
-            int height = actionRow.ClientSize.Height;
-            if (width <= 0 || height <= 0) return;
-
-            int actionWidth = Math.Min(MaximumActionWidth, Math.Max(MinimumActionWidth, (int)(width * 0.18)));
-            int filterWidth = Math.Min(MaximumFilterWidth, Math.Max(MinimumFilterWidth, (int)(width * 0.16)));
-            int searchWidth = Math.Max(MinimumSearchWidth, width - actionWidth - filterWidth - ActionGap * 2);
-            int filterLeft = searchWidth + ActionGap;
-            int actionLeft = filterLeft + filterWidth + ActionGap;
-
-            actionRow.SuspendLayout();
-            search.SetBounds(0, 0, searchWidth, SearchAndFilterHeight);
-            filter.SetBounds(filterLeft, 0, filterWidth, SearchAndFilterHeight);
-            action.SetBounds(actionLeft, 0, actionWidth, ActionHeight);
-
-            // Krypton boxes keep their own height, so centre each control on the row using its real height.
-            search.Top = (height - search.Height) / 2;
-            filter.Top = (height - filter.Height) / 2;
-            action.Top = (height - action.Height) / 2;
-
-            LayoutActionSurface(actionRow, search);
-            LayoutActionSurface(actionRow, filter);
-            search.BringToFront();
-            filter.BringToFront();
-            action.BringToFront();
-            actionRow.ResumeLayout(false);
-        }
-
-        private static void ConfigureActionControls(Control search, Control filter, Control action)
-        {
-            if (search is Krypton.Toolkit.KryptonTextBox searchBox)
-            {
-                searchBox.StateCommon.Back.Color1 = Color.White;
-                searchBox.StateCommon.Border.Color1 = Color.FromArgb(224, 227, 229);
-                searchBox.StateCommon.Border.Rounding = 10F;
-                searchBox.StateCommon.Content.Font = new Font("Century Gothic", 8.5F);
-                searchBox.StateCommon.Content.Color1 = Color.FromArgb(125, 130, 134);
-            }
-
-            if (filter is Krypton.Toolkit.KryptonComboBox filterBox)
-            {
-                filterBox.StateCommon.ComboBox.Back.Color1 = Color.White;
-                filterBox.StateCommon.ComboBox.Border.Color1 = Color.FromArgb(224, 227, 229);
-                filterBox.StateCommon.ComboBox.Border.Rounding = 10F;
-                filterBox.StateCommon.ComboBox.Content.Font = new Font("Century Gothic", 8.5F);
-                filterBox.StateCommon.ComboBox.Content.Color1 = Color.FromArgb(125, 130, 134);
-            }
-
-            if (action is Krypton.Toolkit.KryptonButton button)
-            {
-                button.StateCommon.Border.Rounding = 10F;
-            }
-        }
-
-        private static void LayoutActionSurface(Control actionRow, Control control)
-        {
-            RoundedPanel surface = ActionSurfaces.GetValue(control, key =>
-            {
-                var panel = new RoundedPanel
-                {
-                    BackColor = Color.White,
-                    BorderColor = Color.Transparent,
-                    BorderRadius = 10,
-                    BorderThickness = 0,
-                    ShadowColor = Color.Black,
-                    ShadowOffsetY = 2,
-                    ShadowOpacity = 32,
-                    ShadowSize = 4,
-                    TabStop = false
-                };
-                actionRow.Controls.Add(panel);
-                panel.SendToBack();
-                return panel;
-            });
-
-            if (surface.Parent != actionRow)
-            {
-                surface.Parent?.Controls.Remove(surface);
-                actionRow.Controls.Add(surface);
-            }
-
-            surface.SetBounds(control.Left - 8, control.Top - 8,
-                control.Width + 16, control.Height + 16);
-            surface.SendToBack();
         }
     }
 }

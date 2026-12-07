@@ -415,7 +415,6 @@ namespace PMS_v1.Pages
         private Krypton.Toolkit.KryptonButton btnNewBill;
         private Krypton.Toolkit.KryptonButton btnEditBill;
         private Krypton.Toolkit.KryptonButton btnRecordPayment;
-        private Krypton.Toolkit.KryptonButton btnView;
         private ContextMenuStrip ctxRow;
         private ToolStripMenuItem mnuEdit;
         private ToolStripMenuItem mnuRecordPayment;

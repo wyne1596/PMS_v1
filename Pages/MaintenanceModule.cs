@@ -1,7 +1,8 @@
+// Maintenance page: stat cards and requests table; new request, view request, and edit request (admins and managers).
+
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
-using System.Drawing.Drawing2D;
 
 namespace PMS_v1.Pages
 {
@@ -255,7 +256,7 @@ namespace PMS_v1.Pages
             ApplyRequestFilters();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private int? SelectedId => dgvRequests.CurrentRow?.Tag as int?;
 
         // admins and managers edit; staff can only view and add
@@ -294,7 +295,7 @@ namespace PMS_v1.Pages
             cmd.Parameters.AddWithValue("@reported", v["dateReported"] ?? DBNull.Value);
         }
 
-        // ---------- CREATE ----------
+        // Create
         private void btnNewRequest_Click(object sender, EventArgs e)
         {
             using (var f = new RecordForm(FormMode.New, "Request", FormDefinitions.Maintenance()))
@@ -325,7 +326,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- VIEW (everyone) ----------
+        // View (everyone)
         private void mnuView_Click(object? sender, EventArgs e) => ViewSelected();
 
         private void ViewSelected()
@@ -339,7 +340,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- EDIT (admin and manager) ----------
+        // Edit (admin and manager)
         private void mnuEdit_Click(object? sender, EventArgs e) => EditSelected();
         private void btnEditRequest_Click(object? sender, EventArgs e) => EditSelected();
 

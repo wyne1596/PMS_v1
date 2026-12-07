@@ -1,14 +1,9 @@
-﻿using MySql.Data.MySqlClient;
+﻿// Leasing page: stat cards and leases table; new lease, edit lease, view lease details.
+// Leases that have ended are marked Expired whenever the page is shown.
+
+using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Text;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
@@ -83,15 +78,6 @@ namespace PMS_v1.Pages
             {
                 ErrorHandler.Show(this, ex);
             }
-        }
-
-        private void LeasingModule_Load(object sender, EventArgs e)
-        {
-
-        }
-        private void btnNewLease_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void ConfigureLeaseGrid()
@@ -207,7 +193,7 @@ namespace PMS_v1.Pages
             PMS_v1.UserControls.StatusBadge.Paint(dgvLeases, e, "Status");
         }
 
-        //Load statcards
+        // Load statcards
         private void LoadStats()
         {
             using (var conn = Db.GetConnection())
@@ -279,7 +265,7 @@ namespace PMS_v1.Pages
             ApplyLeaseFilters();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private int? SelectedId => dgvLeases.CurrentRow?.Tag as int?;
 
         // admins and managers edit; staff can only view
@@ -294,7 +280,7 @@ namespace PMS_v1.Pages
             return false;
         }
 
-        // ---------- VIEW ----------
+        // View
         private void btnViewLease_Click(object? sender, EventArgs e) => ViewSelected();
         private void mnuView_Click(object? sender, EventArgs e) => ViewSelected();
 
@@ -309,7 +295,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- EDIT (admin and manager) ----------
+        // Edit (admin and manager)
         private void btnEditLease_Click(object? sender, EventArgs e) => EditSelected();
         private void mnuEdit_Click(object? sender, EventArgs e) => EditSelected();
 

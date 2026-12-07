@@ -1,26 +1,16 @@
+// Shows errors in message boxes: matches known database errors to friendly messages
+// and catches any error nobody else handled.
+
 using MySql.Data.MySqlClient;
-using System;
-using System.Windows.Forms;
 
 namespace PMS_v1.ExceptionHandler
 {
-    /// <summary>
-    /// The one place that shows errors.
-    ///
-    ///   Program.Main:      ErrorHandler.Install();                              // catches everything nobody else caught
-    ///   a page's catch:    catch (Exception ex) { ErrorHandler.Show(this, ex, ErrorRules.Resident); }
-    ///   a message only:    string text = ErrorHandler.Describe(ex, ErrorRules.Lease);
-    ///   a failed page load: ErrorHandler.ShowLoadError(this, "report", "Reports");
-    /// </summary>
     public static class ErrorHandler
     {
         private static bool installed;
-        private static bool showing;   // so a repeating error can't stack message boxes
+        private static bool showing;   // stops a repeating error from stacking message boxes
 
-        /// <summary>
-        /// Call once at the start of Main, before any window is created. After this, an error that no
-        /// page handled shows a message instead of closing the app.
-        /// </summary>
+        // Call once at the start of Main: unhandled errors then show a message instead of closing the app
         public static void Install()
         {
             if (installed) return;
@@ -34,35 +24,35 @@ namespace PMS_v1.ExceptionHandler
             };
         }
 
-        /// <summary>The message for an error: the first matching rule's message, otherwise the error's own message.</summary>
+        // Returns the first matching rule's message, otherwise the error's own message
         public static string Describe(Exception ex, params ErrorRule[] rules)
         {
             ErrorRule? rule = Find(ex, rules);
             return rule?.Message ?? ex.Message;
         }
 
-        /// <summary>Shows an error in a message box, using the first matching rule (or the error's own message).</summary>
+        // Shows an error in a message box using the first matching rule (or the error's own message)
         public static void Show(IWin32Window? owner, Exception ex, params ErrorRule[] rules)
         {
             ErrorRule? rule = Find(ex, rules);
             Display(owner, rule?.Message ?? ex.Message, rule?.Title, rule?.Icon ?? MessageBoxIcon.None);
         }
 
-        /// <summary>A page could not load its data (what = "report", "dashboard", ...).</summary>
+        // Shows that a page could not load its data (what = "report", "dashboard", ...)
         public static void ShowLoadError(IWin32Window? owner, string what, string title)
         {
             Display(owner, "The " + what + " couldn't be loaded. Check the database connection and try again.",
                 title, MessageBoxIcon.Warning);
         }
 
-        /// <summary>The chosen file is not a picture the app can read.</summary>
+        // Shows that the chosen file is not a picture the app can read
         public static void ShowInvalidPicture(IWin32Window? owner)
         {
             Display(owner, "That file couldn't be read as a picture. Choose a JPG, PNG or BMP.",
                 "Can't use that file", MessageBoxIcon.Warning);
         }
 
-        // ---------- inside ----------
+        // Returns the first rule that matches the error, or null
         private static ErrorRule? Find(Exception ex, ErrorRule[] rules)
         {
             foreach (ErrorRule rule in rules)
@@ -70,6 +60,7 @@ namespace PMS_v1.ExceptionHandler
             return null;
         }
 
+        // Shows an error nobody handled (one box at a time)
         private static void ShowUnexpected(Exception ex)
         {
             if (showing) return;
@@ -87,6 +78,7 @@ namespace PMS_v1.ExceptionHandler
             }
         }
 
+        // Shows the message box; uses the plain form when there is no title or icon
         private static void Display(IWin32Window? owner, string message, string? title, MessageBoxIcon icon)
         {
             if (title == null && icon == MessageBoxIcon.None)

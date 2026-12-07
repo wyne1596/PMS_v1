@@ -31,9 +31,11 @@ namespace PMS_v1.Pages
             btnNewResident = new Krypton.Toolkit.KryptonButton();
             btnEditResident = new Krypton.Toolkit.KryptonButton();
             btnDeleteResident = new Krypton.Toolkit.KryptonButton();
+            btnViewHistory = new Krypton.Toolkit.KryptonButton();
             roundedPanelTable = new RoundedPanel();
             dgvResidents = new DataGridView();
             ctxRow = new ContextMenuStrip(components);
+            mnuHistory = new ToolStripMenuItem();
             mnuEdit = new ToolStripMenuItem();
             mnuDelete = new ToolStripMenuItem();
             tlpMain.SuspendLayout();
@@ -181,6 +183,7 @@ namespace PMS_v1.Pages
             pnlActions.Controls.Add(btnNewResident);
             pnlActions.Controls.Add(btnEditResident);
             pnlActions.Controls.Add(btnDeleteResident);
+            pnlActions.Controls.Add(btnViewHistory);
             pnlActions.Dock = DockStyle.Fill;
             pnlActions.Location = new Point(15, 232);
             pnlActions.Margin = new Padding(15, 3, 15, 3);
@@ -196,7 +199,7 @@ namespace PMS_v1.Pages
             txtSearch.Location = new Point(0, 23);
             txtSearch.Margin = new Padding(3, 4, 3, 4);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(663, 35);
+            txtSearch.Size = new Size(499, 35);
             txtSearch.StateCommon.Back.Color1 = Color.White;
             txtSearch.StateCommon.Border.Color1 = Color.FromArgb(222, 226, 230);
             txtSearch.StateCommon.Border.Rounding = 12F;
@@ -205,7 +208,7 @@ namespace PMS_v1.Pages
             // cmbFilter
             // 
             cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilter.Location = new Point(669, 24);
+            cmbFilter.Location = new Point(509, 23);
             cmbFilter.Margin = new Padding(3, 4, 3, 4);
             cmbFilter.Name = "cmbFilter";
             cmbFilter.Size = new Size(171, 34);
@@ -266,6 +269,23 @@ namespace PMS_v1.Pages
             btnDeleteResident.Values.Text = "Delete";
             btnDeleteResident.Click += btnDeleteResident_Click;
             // 
+            // btnViewHistory
+            // 
+            btnViewHistory.Location = new Point(690, 20);
+            btnViewHistory.Name = "btnViewHistory";
+            btnViewHistory.Size = new Size(150, 53);
+            btnViewHistory.StateCommon.Back.Color1 = Color.FromArgb(74, 151, 196);
+            btnViewHistory.StateCommon.Back.Color2 = Color.FromArgb(52, 120, 165);
+            btnViewHistory.StateCommon.Back.ColorAngle = 90F;
+            btnViewHistory.StateCommon.Back.ColorStyle = Krypton.Toolkit.PaletteColorStyle.Linear;
+            btnViewHistory.StateCommon.Border.Rounding = 12F;
+            btnViewHistory.StateCommon.Content.ShortText.Color1 = Color.White;
+            btnViewHistory.StateCommon.Content.ShortText.Font = new Font("Century Gothic", 10F, FontStyle.Bold);
+            btnViewHistory.TabIndex = 5;
+            btnViewHistory.Values.DropDownArrowColor = Color.Empty;
+            btnViewHistory.Values.Text = "View History";
+            btnViewHistory.Click += btnViewHistory_Click;
+            // 
             // roundedPanelTable
             // 
             roundedPanelTable.BackColor = Color.White;
@@ -305,21 +325,28 @@ namespace PMS_v1.Pages
             // 
             ctxRow.Font = new Font("Century Gothic", 9F);
             ctxRow.ImageScalingSize = new Size(20, 20);
-            ctxRow.Items.AddRange(new ToolStripItem[] { mnuEdit, mnuDelete });
+            ctxRow.Items.AddRange(new ToolStripItem[] { mnuHistory, mnuEdit, mnuDelete });
             ctxRow.Name = "ctxRow";
-            ctxRow.Size = new Size(128, 52);
+            ctxRow.Size = new Size(168, 76);
+            // 
+            // mnuHistory
+            // 
+            mnuHistory.Name = "mnuHistory";
+            mnuHistory.Size = new Size(167, 24);
+            mnuHistory.Text = "View History";
+            mnuHistory.Click += mnuHistory_Click;
             // 
             // mnuEdit
             // 
             mnuEdit.Name = "mnuEdit";
-            mnuEdit.Size = new Size(127, 24);
+            mnuEdit.Size = new Size(167, 24);
             mnuEdit.Text = "Edit";
             mnuEdit.Click += mnuEdit_Click;
             // 
             // mnuDelete
             // 
             mnuDelete.Name = "mnuDelete";
-            mnuDelete.Size = new Size(127, 24);
+            mnuDelete.Size = new Size(167, 24);
             mnuDelete.Text = "Delete";
             mnuDelete.Click += mnuDelete_Click;
             // 
@@ -363,9 +390,11 @@ namespace PMS_v1.Pages
         private Krypton.Toolkit.KryptonButton btnNewResident;
         private Krypton.Toolkit.KryptonButton btnEditResident;
         private Krypton.Toolkit.KryptonButton btnDeleteResident;
+        private Krypton.Toolkit.KryptonButton btnViewHistory;
         private PMS_v1.RoundedPanel roundedPanelTable;
         private DataGridView dgvResidents;
         private ContextMenuStrip ctxRow;
+        private ToolStripMenuItem mnuHistory;
         private ToolStripMenuItem mnuEdit;
         private ToolStripMenuItem mnuDelete;
     }

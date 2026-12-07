@@ -1,3 +1,6 @@
+// Main window: side menu (animated expand/collapse), header, and the module pages shown in the content area.
+// Pages are created once, cached, and shown or hidden; logging out sets LoggedOut.
+
 using Krypton.Toolkit;
 using pms_UI.User_Controls;
 using PMS_v1.Pages;
@@ -31,7 +34,7 @@ namespace pms_UI
 
         }
 
-        // Dashboard stat cards ask Main to open another page, the same as the side menu does
+        // Creates the dashboard; its stat cards ask Main to open other pages, like the side menu does
         private DashboardModule CreateDashboard()
         {
             var dashboard = new DashboardModule();
@@ -46,9 +49,9 @@ namespace pms_UI
             menuExpanded = !menuExpanded;
             targetWidth = menuExpanded ? fullWidth : compactWidth;
 
-            if (menuExpanded)                        // show the full menu first, then it is revealed as it grows
+            if (menuExpanded)                        // show the full menu first, then reveal it as it grows
             {
-                sideMenuFull1.Visible = true;            // show before hiding, so there's no blank frame
+                sideMenuFull1.Visible = true;            // show before hiding, so there is no blank frame
                 sideMenuCompact1.Visible = false;
             }
             pnlContent.SuspendLayout();
@@ -65,7 +68,7 @@ namespace pms_UI
                 menuTimer.Stop();
                 pnlContent.ResumeLayout(true);
 
-                if (!menuExpanded)                   // finished collapsing, so swap to the icon-only menu
+                if (!menuExpanded)                   // finished collapsing: swap to the icon-only menu
                 {
                     sideMenuCompact1.Visible = true;
                     sideMenuFull1.Visible = false;

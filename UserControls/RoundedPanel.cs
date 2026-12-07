@@ -1,19 +1,12 @@
-﻿using System.ComponentModel;
-using System.Drawing;
+﻿// Panel with rounded corners and a soft drop shadow.
+// Shadow and body are rendered once into a cached bitmap, rebuilt only when the size or a visual property changes.
+
+using System.ComponentModel;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
-using System.Windows.Forms;
-
 
 namespace PMS_v1
 {
-    /// <summary>
-    /// A panel with rounded corners and a soft drop shadow.
-    /// The shadow + body are rendered once into a cached bitmap and re-used on
-    /// every paint. The cache is rebuilt lazily only when the size or a visual
-    /// property changes, so ordinary repaints (page switches, hover, scrolling)
-    /// cost a single bitmap blit instead of several anti-aliased path fills.
-    /// </summary>
     public class RoundedPanel : Panel
     {
         private int borderRadius = 20;
@@ -32,7 +25,7 @@ namespace PMS_v1
         private Bitmap? cache;
         private bool cacheDirty = true;
 
-        // ---------- Shape ----------
+        // Shape
 
         [Category("Appearance")]
         [DefaultValue(20)]
@@ -60,7 +53,7 @@ namespace PMS_v1
             set { borderThickness = Math.Max(0, value); InvalidateCache(); }
         }
 
-        // ---------- Shadow ----------
+        // Shadow
 
         [Category("Appearance")]
         [DefaultValue(6)]
@@ -106,12 +99,7 @@ namespace PMS_v1
             set { shadowColor = value; InvalidateCache(); }
         }
 
-        /// <summary>
-        /// When true, the parent's Paint handlers also run behind this panel
-        /// (the old behaviour). Leave false unless the parent draws custom
-        /// graphics in its Paint event that must show through the corners and
-        /// shadow - it is much more expensive.
-        /// </summary>
+        // When true, the parent's Paint handlers also run behind this panel (slow; only needed if the parent draws custom graphics in its Paint event)
         [Category("Appearance")]
         [DefaultValue(false)]
         public bool PaintParentContent
@@ -152,7 +140,7 @@ namespace PMS_v1
             }
         }
 
-        // ---------- Cache ----------
+        // Cache
 
         private void InvalidateCache()
         {
@@ -249,7 +237,7 @@ namespace PMS_v1
             }
         }
 
-        // ---------- Painting ----------
+        // Painting
 
         // Paint the parent's background so corners and shadow blend in
         protected override void OnPaintBackground(PaintEventArgs e)

@@ -1,31 +1,17 @@
+// Unit view: photo, status, details and, if occupied, the current tenant.
+// Everyone can view; only an admin sees the edit buttons. The layout is in UnitDetailForm.Designer.cs.
+
 #nullable disable
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
 using PMS_v1.Helper;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Globalization;
-using System.IO;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
-    /// <summary>
-    /// One unit: photo, status, details and, if occupied, the current tenant.
-    /// The layout is in UnitDetailForm.Designer.cs; this file fills it in.
-    /// Everyone can view. Only an admin (Session.IsAdmin) sees the edit buttons.
-    ///
-    ///   using (var f = new UnitDetailForm(unitId))
-    ///   {
-    ///       if (!f.Found) return;          // the unit was deleted
-    ///       f.ShowDialog(this.FindForm());
-    ///       if (f.Changed) { /* reload the table */ }
-    ///   }
-    /// </summary>
     public partial class UnitDetailForm : Form
     {
         // photos are shrunk to fit this box before they are saved, to keep the database small
@@ -34,10 +20,10 @@ namespace PMS_v1.Pages
 
         private readonly int unitId;
 
-        /// <summary>False when the unit no longer exists.</summary>
+        // False when the unit no longer exists
         public bool Found { get; private set; }
 
-        /// <summary>True when an admin edited the unit's details, so the table should reload.</summary>
+        // True when an admin edited the unit's details, so the table should reload
         public bool Changed { get; private set; }
 
         public UnitDetailForm(int unitId)
@@ -59,7 +45,7 @@ namespace PMS_v1.Pages
             Found = ShowUnit();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private static string Str(object value)
         {
             return value == null || value is DBNull ? string.Empty : value.ToString();
@@ -70,7 +56,7 @@ namespace PMS_v1.Pages
             return value.ToString("MMM dd, yyyy", CultureInfo.InvariantCulture);
         }
 
-        // ---------- View ----------
+        // View
         private bool ShowUnit()
         {
             string unitNo = "", floor = "", type = "", status = "";
@@ -202,7 +188,7 @@ namespace PMS_v1.Pages
             btnRemovePhoto.Visible = Session.IsAdmin && picUnit.Image != null;
         }
 
-        // ---------- Edit details (admin only) ----------
+        // Edit details (admin only)
         private void btnEditDetails_Click(object sender, EventArgs e)
         {
             if (!Session.IsAdmin) return;
@@ -214,10 +200,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        /// <summary>
-        /// Opens the shared Edit form for a unit and saves it. Returns true when saved.
-        /// Used by this form and by the Units page's Edit button.
-        /// </summary>
+        // Opens the shared Edit form for a unit and saves it; returns true when saved. Used by this form and by the Units page's Edit button
         public static bool EditUnit(IWin32Window owner, int unitId)
         {
             if (!Session.IsAdmin) return false;
@@ -286,7 +269,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- Photo (admin only) ----------
+        // Photo (admin only)
         private void btnChangePhoto_Click(object sender, EventArgs e)
         {
             if (!Session.IsAdmin) return;

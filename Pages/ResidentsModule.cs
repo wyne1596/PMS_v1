@@ -1,10 +1,8 @@
+// Residents page: stat cards and residents table with search and filter; new, edit, delete and view a resident's history.
+
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
@@ -42,7 +40,7 @@ namespace PMS_v1.Pages
             LoadResidents();
         }
 
-        // ---------- grid setup (same look as Billing) ----------
+        // Grid setup (same look as Billing)
         private void ConfigureResidentsGrid()
         {
             cmbFilter.Items.AddRange(new object[] { "All Residents", "With Active Lease", "No Active Lease" });
@@ -74,10 +72,10 @@ namespace PMS_v1.Pages
         private void LayoutActionRow()
         {
             PMS_v1.UserControls.ActionRowLayout.PackRight(
-                pnlActions, txtSearch, cmbFilter, btnEditResident, btnDeleteResident, btnNewResident);
+                pnlActions, txtSearch, cmbFilter, btnViewHistory, btnEditResident, btnDeleteResident, btnNewResident);
         }
 
-        // ---------- search / filter ----------
+        // Search / filter
         private void ApplyFilters()
         {
             string search = txtSearch.Text.Trim();
@@ -100,13 +98,13 @@ namespace PMS_v1.Pages
             });
         }
 
-        // ---------- lease badge ----------
+        // Lease badge
         private void DgvResidents_CellPainting(object? sender, DataGridViewCellPaintingEventArgs e)
         {
             PMS_v1.UserControls.StatusBadge.Paint(dgvResidents, e, "Lease", s => s == "None" ? "No lease" : s);
         }
 
-        // ---------- load ----------
+        // Load
         private void LoadStats()
         {
             using (var conn = Db.GetConnection())
@@ -172,7 +170,7 @@ namespace PMS_v1.Pages
         private static string Show(object value) =>
             value == null || value is DBNull || string.IsNullOrWhiteSpace(value.ToString()) ? "—" : value.ToString();
 
-        // ---------- helpers ----------
+        // Helpers
         private int? SelectedId => dgvResidents.CurrentRow?.Tag as int?;
 
         private bool RequireSelection(out int id)
@@ -201,7 +199,7 @@ namespace PMS_v1.Pages
             LoadResidents();
         }
 
-        // ---------- CREATE ----------
+        // Create
         private void btnNewResident_Click(object sender, EventArgs e)
         {
             using (var f = new RecordForm(FormMode.New, "Resident", FormDefinitions.Resident()))
@@ -229,7 +227,20 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- UPDATE ----------
+        // View history
+        private void mnuHistory_Click(object? sender, EventArgs e) => ViewHistory();
+        private void btnViewHistory_Click(object? sender, EventArgs e) => ViewHistory();
+
+        private void ViewHistory()
+        {
+            if (!RequireSelection(out int id)) return;
+            string name = dgvResidents.CurrentRow.Cells["Resident"].Value?.ToString() ?? "this resident";
+
+            using (var f = new ResidentHistoryForm(id, name))
+                f.ShowDialog(this.FindForm());
+        }
+
+        // Update
         private void mnuEdit_Click(object? sender, EventArgs e) => EditSelected();
         private void btnEditResident_Click(object? sender, EventArgs e) => EditSelected();
 
@@ -288,7 +299,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- DELETE ----------
+        // Delete
         private void mnuDelete_Click(object? sender, EventArgs e) => DeleteSelected();
         private void btnDeleteResident_Click(object? sender, EventArgs e) => DeleteSelected();
 

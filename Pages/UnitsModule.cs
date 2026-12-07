@@ -1,4 +1,6 @@
-﻿using MySql.Data.MySqlClient;
+﻿// Units page: stat cards and units table; view a unit (admins can edit it) and edit from the right-click menu.
+
+using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.Helper;
 
@@ -200,7 +202,7 @@ namespace PMS_v1.Pages
             ApplyUnitFilters();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private int? SelectedId => dgvUnits.CurrentRow?.Tag as int?;
 
         private bool RequireSelection(out int id)
@@ -218,7 +220,7 @@ namespace PMS_v1.Pages
             LoadUnits();
         }
 
-        // ---------- VIEW (everyone) ----------
+        // View (everyone)
         private void btnViewUnit_Click(object? sender, EventArgs e) => ViewSelected();
         private void mnuView_Click(object? sender, EventArgs e) => ViewSelected();
 
@@ -234,7 +236,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- EDIT ----------
+        // Edit
         private void mnuEdit_Click(object? sender, EventArgs e) => EditSelected();
 
         private void EditSelected()

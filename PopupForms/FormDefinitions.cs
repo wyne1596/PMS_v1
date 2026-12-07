@@ -1,23 +1,17 @@
-﻿#nullable disable
-using System;
-using System.Collections.Generic;
+﻿// Field definitions for each page's New / Edit form (used by RecordForm).
+// Every Key matches a database column and every fixed choice matches the database enum exactly.
+// Dropdowns marked "fill from database" start empty; the page fills them with SetOptions before ShowDialog.
+
+#nullable disable
 using System.Text.RegularExpressions;
 
 namespace PMS_v1   // keep as PMS_v1 so every page can see it
 {
-    /// <summary>
-    /// The fields for each page's form. Every Key matches a database column, and every
-    /// fixed choice matches the enum in the database exactly (spelling counts).
-    ///
-    /// Dropdowns marked "fill from database" start empty. The page fills them before
-    /// ShowDialog with:  f.SetOptions("unit", new[] { new ComboItem(151, "101"), ... });
-    /// After OK, f.Values["unit"] is the id (int), ready for an @parameter.
-    /// </summary>
     public static class FormDefinitions
     {
         private static readonly string[] UnitFurnishing = { "Unfurnished", "Semi-Furnished", "Fully Furnished" };
 
-        // ---------------- resident ----------------
+        // Resident
         public static FormField[] Resident()
         {
             return new[]
@@ -43,10 +37,8 @@ namespace PMS_v1   // keep as PMS_v1 so every page can see it
             return null;
         }
 
-        // ---------------- units ----------------
-        // Occupied is set by leases, so it is not a choice. For a unit that is already
-        // occupied, pass occupied: true and the status shows as "Occupied", locked,
-        // and the base rent is locked too until the unit is vacant again.
+        // Unit
+        // Occupied is set by leases, so it is not a choice. For an occupied unit, pass occupied: true: the status shows "Occupied" (locked) and the base rent is locked until the unit is vacant again.
         public static FormField[] Unit(bool occupied = false)
         {
             return new[]
@@ -70,9 +62,8 @@ namespace PMS_v1   // keep as PMS_v1 so every page can see it
             return null;
         }
 
-        // ---------------- lease ----------------
-        // unit: fill from database with VACANT units only; resident: fill from database.
-        // Pre-fill monthlyRent from the chosen unit's base rent in the page.
+        // Lease
+        // unit: fill from database with vacant units only; resident: fill from database. Pre-fill monthlyRent from the chosen unit's base rent in the page.
         // startLocked (Edit only): the start date can change only while the lease is still Pending
         public static FormField[] Lease(FormMode mode = FormMode.New, bool startLocked = false)
         {
@@ -110,11 +101,10 @@ namespace PMS_v1   // keep as PMS_v1 so every page can see it
             return null;
         }
 
-        // ---------------- billing ----------------
-        // lease: fill from database with ACTIVE leases, text like "Maria Santos - Unit 101".
-        //        In Edit, fill it with just the bill's own lease (it is read-only).
-        // Status is not asked: it is worked out from the payments (v_billing view),
-        // so a new bill is always Unpaid. Edit adds "Cancel bill", the only way to cancel.
+        // Billing
+        // lease: fill from database with active leases, text like "Maria Santos - Unit 101"; in Edit, fill it with just the bill's own lease (it is read-only).
+        // Status is not asked: it comes from the payments (v_billing view), so a new bill is always Unpaid.
+        // Edit adds "Cancel bill", the only way to cancel a bill.
         public static FormField[] Bill(FormMode mode = FormMode.New)
         {
             bool edit = mode == FormMode.Edit;
@@ -152,14 +142,11 @@ namespace PMS_v1   // keep as PMS_v1 so every page can see it
             return null;
         }
 
-        // ---------------- payments ----------------
-        // Each payment is a row in the payment table; the bill's paid amount, balance and status
-        // come from those rows (v_billing view). Only money that actually arrived is recorded,
-        // so there is no status field (a returned payment is marked Refunded in the database).
-        // refNo: leave it blank and the page creates one (like BT-20261103-0001);
-        //        type it to keep an outside number, such as a bank or e-wallet transaction no.
-        // bill: fill from database with unpaid / partially paid bills,
-        //       text like "B-0007 - Maria Santos - ₱ 6,000.00 left".
+        // Payment
+        // Each payment is a row in the payment table; the bill's paid amount, balance and status come from those rows (v_billing view).
+        // Only money that arrived is recorded, so there is no status field (a returned payment is marked Refunded in the database).
+        // refNo: leave blank and the page creates one (like BT-20261103-0001); type one to keep an outside number, such as a bank or e-wallet transaction no.
+        // bill: fill from database with unpaid / partially paid bills, text like "B-0007 - Maria Santos - ₱ 6,000.00 left".
         // Add a Validator in the page to stop an amount above the remaining balance.
         public static FormField[] Payment()
         {
@@ -176,7 +163,7 @@ namespace PMS_v1   // keep as PMS_v1 so every page can see it
             };
         }
 
-        // ---------------- maintenance ----------------
+        // Maintenance
         // unit: fill from database and add new ComboItem(null, "Common area") as the first choice.
         // resident / technician: fill from database (optional).
         // Statuses are the database names: Open, In Progress, Resolved, Closed.

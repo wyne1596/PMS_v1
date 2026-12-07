@@ -199,7 +199,7 @@
             txtSearchInput.Location = new Point(0, 19);
             txtSearchInput.Margin = new Padding(3, 4, 3, 4);
             txtSearchInput.Name = "txtSearchInput";
-            txtSearchInput.Size = new Size(663, 35);
+            txtSearchInput.Size = new Size(598, 35);
             txtSearchInput.StateCommon.Back.Color1 = Color.White;
             txtSearchInput.StateCommon.Border.Color1 = Color.FromArgb(222, 226, 230);
             txtSearchInput.StateCommon.Border.Rounding = 12F;
@@ -208,7 +208,7 @@
             // cmbFilterDropdown
             // 
             cmbFilterDropdown.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            cmbFilterDropdown.Location = new Point(892, 19);
+            cmbFilterDropdown.Location = new Point(613, 20);
             cmbFilterDropdown.Margin = new Padding(3, 4, 3, 4);
             cmbFilterDropdown.Name = "cmbFilterDropdown";
             cmbFilterDropdown.Size = new Size(171, 34);

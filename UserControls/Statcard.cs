@@ -1,11 +1,7 @@
-﻿using Krypton.Toolkit;
-using System;
-using System.Collections.Generic;
+﻿// Dashboard stat card: icon, number and caption; any click on it counts as a click on the card.
+
+using Krypton.Toolkit;
 using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace PMS_v1.UserControls
 {
@@ -17,7 +13,7 @@ namespace PMS_v1.UserControls
             ForwardChildClicks(this);
         }
 
-        // A click on the icon, number or caption counts as a click on the card itself.
+        // A click on the icon, number or caption counts as a click on the card itself
         private void ForwardChildClicks(Control parent)
         {
             foreach (Control child in parent.Controls)
@@ -67,12 +63,12 @@ namespace PMS_v1.UserControls
             }
             set
             {
-                // 1. Wipe out any accidental background bleeds from your parent panels
+                // Clear any background image set on the card or its panels
                 if (this.roundedPanel1 != null) this.roundedPanel1.BackgroundImage = null;
                 if (this.panel1 != null) this.panel1.BackgroundImage = null;
                 this.BackgroundImage = null;
 
-                // 2. Lock the image strictly inside your classmate's picture box
+                // Show the icon inside the picture box
                 if (this.pictureBox1 != null)
                 {
                     this.pictureBox1.Image = value;

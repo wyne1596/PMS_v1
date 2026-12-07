@@ -1,4 +1,5 @@
-using Microsoft.VisualBasic.ApplicationServices;
+// Application entry point: shows the login, then the main window, and repeats after a logout.
+
 using PMS_v1.Forms;
 using PMS_v1.ExceptionHandler;
 
@@ -6,15 +7,11 @@ namespace pms_UI
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ErrorHandler.Install();   // an error nobody handled shows a message instead of closing the app
+            // Show a message for any unhandled error instead of closing the app
+            ErrorHandler.Install();
             ApplicationConfiguration.Initialize();
 
             while (true)
@@ -25,7 +22,8 @@ namespace pms_UI
                 var main = new Main();
                 Application.Run(main);
 
-                if (!main.LoggedOut) break;   // closed with X, so exit the app
+                // Closed with X (not logged out): exit the app
+                if (!main.LoggedOut) break;
             }
 
 

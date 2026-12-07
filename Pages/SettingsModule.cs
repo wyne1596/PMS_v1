@@ -1,20 +1,16 @@
+// Settings page (admins have full access; managers can view and add employees only).
+// Left: personnel table and system admins list. Right: employee editor and that employee's system account.
+
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
 using PMS_v1.Helper;
 using PMS_v1.UserControls;
-using System;
-using System.Drawing;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
-    /// <summary>
-    /// Settings (admins full access; managers can view and add employees only). Left half: personnel table + system admins list.
-    /// Right half: add / edit an employee and manage that employee's system account.
-    /// </summary>
     public partial class SettingsModule : UserControl
     {
         private const int MinPassLen = 6;     // same rule as the Sign Up form
@@ -76,7 +72,7 @@ namespace PMS_v1.Pages
                 RefreshGrids();
         }
 
-        // ---------- grids ----------
+        // Grids
         private void ConfigureGrids()
         {
             AddColumn(dgvPersonnel, "EmpNo", "EMPLOYEE NO.", 17);
@@ -228,7 +224,7 @@ namespace PMS_v1.Pages
                 LoadEditor(id);
         }
 
-        // ---------- editor ----------
+        // Editor
         private void ClearEditor()
         {
             _personnelId = null;
@@ -354,7 +350,6 @@ namespace PMS_v1.Pages
                     : "This employee has no account yet. They can create one on the Sign Up screen using their Employee No. and last name.";
         }
 
-        // ---------- random employee number ----------
         // Format YYYY-NNNNN (same as the existing records and the Sign Up check), unique in the personnel table.
         private static string GenerateEmployeeNo()
         {
@@ -387,7 +382,7 @@ namespace PMS_v1.Pages
 
         private void btnNewEmployee_Click(object? sender, EventArgs e) => ClearEditor();
 
-        // ---------- save employee ----------
+        // Save employee
         private void btnSaveEmployee_Click(object? sender, EventArgs e)
         {
             string first = txtFirstName.Text.Trim();
@@ -492,7 +487,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- save account ----------
+        // Save account
         private void btnSaveAccount_Click(object? sender, EventArgs e)
         {
             if (!Session.IsAdmin || _userId is not int userId) return;
@@ -550,7 +545,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- delete account ----------
+        // Delete account
         private void btnDeleteAccount_Click(object? sender, EventArgs e)
         {
             if (!Session.IsAdmin || _userId is not int userId) return;
@@ -608,7 +603,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- small helpers ----------
+        // Small helpers
         private static string Show(object value) =>
             value == null || value is DBNull || string.IsNullOrWhiteSpace(value.ToString()) ? "—" : value.ToString()!;
 

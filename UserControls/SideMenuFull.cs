@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using System.Drawing.Imaging;
+﻿// Full side menu (icons and text): styles its buttons, raises PageRequested for the chosen page.
 
+using System.Drawing.Imaging;
 
 namespace pms_UI.User_Controls
 {
@@ -32,11 +26,11 @@ namespace pms_UI.User_Controls
             btnMaintenance.Click += (s, e) => PageRequested?.Invoke("Maintenance");
             btnReports.Click += (s, e) => PageRequested?.Invoke("Reports");
             btnSettings.Click += (s, e) => PageRequested?.Invoke("Settings");
-            btnSettings.Visible = PMS_v1.Helper.Session.CanOpenSettings;   // admins and managers
+            btnSettings.Visible = PMS_v1.Helper.Session.CanOpenSettings;   // admins and managers only
             btnLogout.Click += (s, e) => PageRequested?.Invoke("Logout");
         }
 
-        // Styles every plain Button inside `root`
+        // Styles every plain Button inside root
         private void StyleButtons(Control root, Color normal, Color hover)
         {
             foreach (Control c in root.Controls)

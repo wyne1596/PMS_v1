@@ -1,24 +1,13 @@
+// Read-only bill view laid out like a paper bill.
+// The layout is in BillDetailForm.Designer.cs; this file loads the bill and fills the labels.
+
 #nullable disable
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
-using System;
-using System.Drawing;
 using System.Globalization;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
-    /// <summary>
-    /// Shows one bill the way it would look on paper. The layout is in
-    /// BillPrintForm.Designer.cs, so it can be edited in the Visual Studio designer;
-    /// this file only fills the labels.
-    ///
-    ///   using (var f = new BillPrintForm(billingId))
-    ///   {
-    ///       if (!f.Found) return;          // the bill was deleted
-    ///       f.ShowDialog(this.FindForm());
-    ///   }
-    /// </summary>
     public partial class BillDetailForm : Form
     {
         private static readonly Color TextMuted = Color.FromArgb(120, 120, 120);
@@ -33,7 +22,7 @@ namespace PMS_v1.Pages
 
         private readonly BillInfo bill;
 
-        /// <summary>False when the bill no longer exists (nothing to show).</summary>
+        // False when the bill no longer exists (nothing to show)
         public bool Found { get { return bill != null; } }
 
         public BillDetailForm(int billingId)
@@ -45,7 +34,7 @@ namespace PMS_v1.Pages
             ShowBill();
         }
 
-        // ---------- Data ----------
+        // Data
         private static string Str(object value)
         {
             return value == null || value is DBNull ? string.Empty : value.ToString();
@@ -91,7 +80,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- Fill the labels (positions, fonts and colors come from the designer) ----------
+        // Fill the labels (positions, fonts and colors come from the designer)
         private void ShowBill()
         {
             Text = "Bill " + bill.BillNo;

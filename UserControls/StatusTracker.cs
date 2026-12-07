@@ -1,14 +1,10 @@
+// Progress line for a maintenance request: Open > In Progress > Resolved > Closed.
+// The layout is in StatusTracker.Designer.cs; this file only colors the steps for the current Status.
+
 using System.ComponentModel;
-using System.Drawing;
 
 namespace PMS_v1.UserControls
 {
-    /// <summary>
-    /// Progress line for a maintenance request: Open > In Progress > Resolved > Closed.
-    /// The layout (circles, lines, captions) is in StatusTracker.Designer.cs;
-    /// this file only sets the colors for the current status.
-    /// Set Status to the database status and the steps up to it are filled in.
-    /// </summary>
     public partial class StatusTracker : UserControl
     {
         private static readonly string[] Steps = { "Open", "In Progress", "Resolved", "Closed" };

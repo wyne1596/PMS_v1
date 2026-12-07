@@ -1,18 +1,10 @@
-﻿using Krypton.Toolkit;
+﻿// Login window: checks the username and password against the database and signs in Active accounts.
+
+using Krypton.Toolkit;
 using MySql.Data.MySqlClient;
-using MySqlX.XDevAPI;
-using Org.BouncyCastle.Crypto.Generators;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
 using PMS_v1.Helper;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using System.Windows.Forms.PropertyGridInternal;
 
 namespace PMS_v1.Forms
 {
@@ -26,8 +18,8 @@ namespace PMS_v1.Forms
             PasswordToggle.Attach(txtPassword, btnShowHidePass);
 
             btnLogin.StateNormal.Content.ShortText.Color1 = Color.White;
-            btnLogin.StateTracking.Content.ShortText.Color1 = Color.FromArgb(116, 219, 219);   // hover
-            btnLogin.StatePressed.Content.ShortText.Color1 = Color.White;     // clicked
+            btnLogin.StateTracking.Content.ShortText.Color1 = Color.FromArgb(116, 219, 219);   // hover color
+            btnLogin.StatePressed.Content.ShortText.Color1 = Color.White;     // clicked color
 
             AcceptButton = btnLogin;
         }
@@ -65,7 +57,7 @@ namespace PMS_v1.Forms
                             return;
                         }
 
-                        // Settings can mark an account Inactive / Suspended / Locked; only Active accounts may sign in
+                        // Only Active accounts may sign in (Settings can mark an account Inactive, Suspended or Locked)
                         string accountStatus = reader.GetString("ACCOUNT_STATUS");
                         if (accountStatus != "Active")
                         {
@@ -73,7 +65,7 @@ namespace PMS_v1.Forms
                             return;
                         }
 
-                        // an employee who is on leave, resigned or terminated may not sign in, even with an Active account
+                        // An employee on leave, resigned or terminated may not sign in, even with an Active account
                         string employmentStatus = reader.GetString("EMPLOYMENT_STATUS");
                         if (employmentStatus != "Active")
                         {

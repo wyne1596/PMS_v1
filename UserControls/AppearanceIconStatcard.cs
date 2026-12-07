@@ -1,5 +1,6 @@
+// Stat card whose icon is set through the BackgroundImage property in the designer.
+
 using System.ComponentModel;
-using System.Drawing;
 
 namespace PMS_v1.UserControls
 {

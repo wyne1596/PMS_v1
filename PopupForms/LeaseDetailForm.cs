@@ -1,29 +1,18 @@
+// Read-only lease view: the unit's photo, the tenant, the unit they live in, and the lease terms.
+// The layout is in LeaseDetailForm.Designer.cs; this file fills it in.
+
 #nullable disable
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
-using System;
-using System.Drawing;
 using System.Globalization;
-using System.IO;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
-    /// <summary>
-    /// One lease, read-only: the unit's photo, the tenant, the unit they live in, and the lease terms.
-    /// The layout is in LeaseDetailForm.Designer.cs; this file fills it in.
-    ///
-    ///   using (var f = new LeaseDetailForm(leaseId))
-    ///   {
-    ///       if (!f.Found) return;          // the lease was deleted
-    ///       f.ShowDialog(this.FindForm());
-    ///   }
-    /// </summary>
     public partial class LeaseDetailForm : Form
     {
         private readonly int leaseId;
 
-        /// <summary>False when the lease no longer exists.</summary>
+        // False when the lease no longer exists
         public bool Found { get; private set; }
 
         public LeaseDetailForm(int leaseId)
@@ -37,7 +26,7 @@ namespace PMS_v1.Pages
             Found = ShowLease();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private static string Str(object value)
         {
             return value == null || value is DBNull ? string.Empty : value.ToString();
@@ -83,7 +72,7 @@ namespace PMS_v1.Pages
             lblNoPhoto.Visible = picUnit.Image == null;
         }
 
-        // ---------- View ----------
+        // View
         private bool ShowLease()
         {
             byte[] photo = null;

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// Top header bar; raises MenuToggleClicked when the hamburger button is clicked.
 
 namespace PMS_v1.UserControls
 {

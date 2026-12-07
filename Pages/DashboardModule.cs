@@ -1,12 +1,10 @@
-﻿using MySql.Data.MySqlClient;
-using MySqlX.XDevAPI;
+﻿// Dashboard page: stat cards (each opens its page) and the list of the 5 longest-overdue bills.
+
+using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
 using PMS_v1.Helper;
-using System;
-using System.Drawing;
 using System.Globalization;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {

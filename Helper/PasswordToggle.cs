@@ -1,12 +1,12 @@
-﻿using Krypton.Toolkit;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// Adds a show/hide eye button to a password text box.
+
+using Krypton.Toolkit;
 
 namespace PMS_v1.Helper
 {
     public static class PasswordToggle
     {
+        // Starts hidden; each click on the button toggles the password visibility and swaps the eye icon
         public static void Attach(KryptonTextBox box, ButtonSpecAny spec)
         {
             box.UseSystemPasswordChar = true;

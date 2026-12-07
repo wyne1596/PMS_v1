@@ -1,13 +1,8 @@
-using System.Windows.Forms;
+// Known database errors of the app, grouped by the screen that can cause them.
+// A page passes its group to ErrorHandler.Show, e.g. ErrorHandler.Show(this, ex, ErrorRules.Resident).
 
 namespace PMS_v1.ExceptionHandler
 {
-    /// <summary>
-    /// Every known database error of the app, grouped by the screen that can cause it.
-    /// A page passes the group to ErrorHandler.Show, for example:
-    ///   catch (Exception ex) { ErrorHandler.Show(this, ex, ErrorRules.Resident); }
-    /// To change a message, change it here.
-    /// </summary>
     public static class ErrorRules
     {
         // MySQL error numbers
@@ -16,7 +11,7 @@ namespace PMS_v1.ExceptionHandler
         public const int TriggerRefused = 1644;      // a database trigger refused the change (its message says why)
         public const int CheckFailed = 3819;         // a CHECK constraint failed
 
-        // names of unique keys in the database
+        // Names of unique keys in the database
         public const string PersonnelEmailKey = "uq_personnel_email";
         public const string SystemUserUsernameKey = "uq_system_user_username";
 
@@ -40,7 +35,7 @@ namespace PMS_v1.ExceptionHandler
             new ErrorRule(DuplicateKey, typedReference
                 ? "That reference number has already been used."
                 : "Couldn't create a reference number for this payment. Please try again."),
-            new ErrorRule(TriggerRefused, null)   // from the payment trigger in pms_triggers_v1.sql: more than the balance, or a canceled bill
+            new ErrorRule(TriggerRefused, null)   // payment trigger: more than the balance, or a canceled bill
         };
 
         // Residents: new and edit (EMAIL is unique)

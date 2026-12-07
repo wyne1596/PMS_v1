@@ -1,17 +1,8 @@
-using System;
-using System.Drawing;
-using System.Windows.Forms;
+// Lays out a page's action row: filter and buttons packed to the right, search box fills the rest.
+// Usage (buttons left to right): ActionRowLayout.PackRight(pnlActions, txtSearch, cmbFilter, btnEdit, btnDelete, btnNew);
 
 namespace PMS_v1.UserControls
 {
-    /// <summary>
-    /// Action-row layout shared by the module pages.
-    /// The filter and buttons are packed against the right edge and the search box
-    /// takes whatever width is left, so adding another button never needs manual resizing.
-    ///
-    /// Usage (list the buttons left to right):
-    ///   ActionRowLayout.PackRight(pnlActions, txtSearch, cmbFilter, btnEdit, btnDelete, btnNew);
-    /// </summary>
     public static class ActionRowLayout
     {
         private const int Gap = 12;
@@ -24,6 +15,7 @@ namespace PMS_v1.UserControls
             int right = panel.ClientSize.Width;
             int centerY = panel.ClientSize.Height / 2;
 
+            // Places a visible control against the current right edge, vertically centered
             void PlaceRight(Control c)
             {
                 if (c == null || !c.Visible) return;
@@ -37,6 +29,7 @@ namespace PMS_v1.UserControls
             if (filter != null)
                 PlaceRight(filter);
 
+            // The search box takes the remaining width
             search.Width = Math.Max(MinSearchWidth, right);
             search.Location = new Point(0, centerY - search.Height / 2);
         }

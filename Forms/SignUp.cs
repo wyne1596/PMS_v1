@@ -1,20 +1,11 @@
-﻿using Krypton.Toolkit;
+﻿// Sign-up window: creates a login account for an existing employee (matched by employee number and last name).
+
+using Krypton.Toolkit;
 using MySql.Data.MySqlClient;
-using MySqlX.XDevAPI;
-using Org.BouncyCastle.Crypto.Generators;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
 using PMS_v1.Helper;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
-using System.Windows.Forms.PropertyGridInternal;
-using System.Xml.Linq;
 
 namespace PMS_v1.Forms
 {
@@ -32,8 +23,8 @@ namespace PMS_v1.Forms
             PasswordToggle.Attach(txtRePassword, btnShowHidePass2);
 
             btnSignUp.StateNormal.Content.ShortText.Color1 = Color.White;
-            btnSignUp.StateTracking.Content.ShortText.Color1 = Color.FromArgb(116, 219, 219);   // hover
-            btnSignUp.StatePressed.Content.ShortText.Color1 = Color.White;     // clicked
+            btnSignUp.StateTracking.Content.ShortText.Color1 = Color.FromArgb(116, 219, 219);   // hover color
+            btnSignUp.StatePressed.Content.ShortText.Color1 = Color.White;     // clicked color
         }
 
         private void btnSignUp_Click(object sender, EventArgs e)
@@ -77,7 +68,7 @@ namespace PMS_v1.Forms
                     conn.Open();
                     int personnelId;
 
-                    // checking if employee is in db
+                    // Find the employee by employee number and last name
                     using (var cmd = new MySqlCommand(sqlFind, conn))
                     {
                         cmd.Parameters.AddWithValue("@no", empNo);
@@ -106,7 +97,7 @@ namespace PMS_v1.Forms
                         }
                     }
 
-                    // create the account
+                    // Create the account
                     using (var cmd = new MySqlCommand(sqlInsert, conn))
                     {
                         cmd.Parameters.AddWithValue("@pid", personnelId);

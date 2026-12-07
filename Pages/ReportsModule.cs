@@ -1,24 +1,15 @@
+// Reports page: recent payments on bills, filtered by Today / This Week / This Month / This Year.
+// One row per payment, dated by PAYMENT_DATE; a bill paid in two installments shows twice
+// (BALANCE and STATUS are the bill's current ones).
+
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
 using PMS_v1.UserControls;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Globalization;
-using System.IO;
-using System.Text;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
-    /// <summary>
-    /// Reports page: recent payments on bills, filtered by Today / This Week / This Month / This Year.
-    ///
-    /// One row per payment received on a bill (payment table), dated by PAYMENT_DATE. A bill paid in
-    /// two installments shows twice; BALANCE and STATUS are the bill's current ones (v_billing).
-    /// </summary>
     public partial class ReportsModule : UserControl
     {
         // Order matters: RangeFor() switches on the index.
@@ -35,7 +26,7 @@ namespace PMS_v1.Pages
         private static readonly string[] SearchColumns =
             { "Reference", "Bill", "Tenant", "Unit", "PaidOn", "Mode", "Status" };
 
-        // Raw values kept on each grid row (Tag) so CSV export doesn't have to parse formatted text.
+        // Raw values kept on each grid row (Tag) so the page doesn't have to parse formatted text.
         private sealed record ReportRow(
             int BillingId, string Reference, string Tenant, string Unit, DateTime PaidOn,
             string Mode, decimal Amount, decimal Paid, decimal Balance, string Status);
@@ -61,7 +52,7 @@ namespace PMS_v1.Pages
             VisibleChanged += (_, _) => { if (Visible && !DesignMode) LoadReport(); };
         }
 
-        // ---------- setup ----------
+        // Setup
         private void ConfigureStatCards()
         {
             statCardCollected.CardCaption = "Total Collected";
@@ -125,9 +116,9 @@ namespace PMS_v1.Pages
             ActionRowLayout.PackRight(pnlActions, txtSearch, cmbPeriod);
         }
 
-        // ---------- period filter ----------
+        // Period filter
 
-        /// <summary>The [from, to) range of payment dates for a dropdown choice.</summary>
+        // The [from, to) range of payment dates for a dropdown choice
         private static (DateTime From, DateTime To) RangeFor(int periodIndex, DateTime today)
         {
             switch (periodIndex)
@@ -167,7 +158,7 @@ namespace PMS_v1.Pages
                   last.ToString("MMM dd, yyyy", CultureInfo.InvariantCulture);
         }
 
-        // ---------- load ----------
+        // Load
         private void LoadReport()
         {
             int period = cmbPeriod.SelectedIndex < 0 ? DefaultPeriodIndex : cmbPeriod.SelectedIndex;
@@ -304,74 +295,5 @@ namespace PMS_v1.Pages
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             }
         }
-
-        // ---------- export ----------
-        /*private void btnExport_Click(object? sender, EventArgs e)
-        {
-            var visible = new List<ReportRow>();
-            foreach (DataGridViewRow row in dgvReport.Rows)
-                if (row.Visible && row.Tag is ReportRow data)
-                    visible.Add(data);
-
-            if (visible.Count == 0)
-            {
-                MessageBox.Show(this, "There's nothing to export for this period.", "Export CSV",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            string period = PeriodNames[Math.Max(0, cmbPeriod.SelectedIndex)].Replace(' ', '-').ToLowerInvariant();
-            using (var dialog = new SaveFileDialog
-            {
-                Title = "Export rent payments",
-                Filter = "CSV file (*.csv)|*.csv",
-                FileName = "rent-payments-" + period + "-" + DateTime.Today.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + ".csv"
-            })
-            {
-                if (dialog.ShowDialog(this.FindForm()) != DialogResult.OK) return;
-
-                var csv = new StringBuilder();
-                csv.AppendLine("Reference,Bill,Tenant,Unit,Paid On,Mode,Bill Amount,Amount Paid,Balance,Status");
-                foreach (var r in visible)
-                {
-                    csv.AppendLine(string.Join(",",
-                        Csv(r.Reference),
-                        Csv("B-" + r.BillingId.ToString("D4")),
-                        Csv(r.Tenant),
-                        Csv(r.Unit),
-                        r.PaidOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                        Csv(r.Mode),
-                        r.Amount.ToString("0.00", CultureInfo.InvariantCulture),
-                        r.Paid.ToString("0.00", CultureInfo.InvariantCulture),
-                        r.Balance.ToString("0.00", CultureInfo.InvariantCulture),
-                        Csv(r.Status)));
-                }
-
-                try
-                {
-                    // UTF-8 with a BOM so Excel reads names with accents correctly
-                    File.WriteAllText(dialog.FileName, csv.ToString(), new UTF8Encoding(true));
-                    MessageBox.Show(this, "Exported " + visible.Count + " bill(s).", "Export CSV",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (IOException)
-                {
-                    MessageBox.Show(this, "The file couldn't be saved. If it's open in another program, close it and try again.",
-                        "Export CSV", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-                catch (UnauthorizedAccessException)
-                {
-                    MessageBox.Show(this, "You don't have permission to save there. Choose another folder.",
-                        "Export CSV", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-            }
-        }
-
-        // ---------- helpers ----------
-        private static string Csv(string value) =>
-            value.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0
-                ? "\"" + value.Replace("\"", "\"\"") + "\""
-                : value;*/
-
     }
 }

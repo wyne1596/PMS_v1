@@ -137,7 +137,7 @@
             statCardUnpaid.Location = new Point(17, 0);
             statCardUnpaid.Margin = new Padding(17, 0, 8, 0);
             statCardUnpaid.Name = "statCardUnpaid";
-            statCardUnpaid.Size = new Size(215, 149);
+            statCardUnpaid.Size = new Size(212, 149);
             statCardUnpaid.TabIndex = 0;
             // 
             // statCardExpired
@@ -147,10 +147,10 @@
             statCardExpired.CardNumber = "00";
             statCardExpired.Dock = DockStyle.Fill;
             statCardExpired.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardExpired.Location = new Point(247, 0);
+            statCardExpired.Location = new Point(245, 0);
             statCardExpired.Margin = new Padding(8, 0, 8, 0);
             statCardExpired.Name = "statCardExpired";
-            statCardExpired.Size = new Size(215, 149);
+            statCardExpired.Size = new Size(221, 149);
             statCardExpired.TabIndex = 1;
             // 
             // statCardOverdue
@@ -160,10 +160,10 @@
             statCardOverdue.CardNumber = "00";
             statCardOverdue.Dock = DockStyle.Fill;
             statCardOverdue.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardOverdue.Location = new Point(477, 0);
+            statCardOverdue.Location = new Point(482, 0);
             statCardOverdue.Margin = new Padding(8, 0, 8, 0);
             statCardOverdue.Name = "statCardOverdue";
-            statCardOverdue.Size = new Size(215, 149);
+            statCardOverdue.Size = new Size(221, 149);
             statCardOverdue.TabIndex = 2;
             // 
             // statCardRepairs
@@ -173,10 +173,10 @@
             statCardRepairs.CardNumber = "00";
             statCardRepairs.Dock = DockStyle.Fill;
             statCardRepairs.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardRepairs.Location = new Point(707, 0);
+            statCardRepairs.Location = new Point(719, 0);
             statCardRepairs.Margin = new Padding(8, 0, 8, 0);
             statCardRepairs.Name = "statCardRepairs";
-            statCardRepairs.Size = new Size(215, 149);
+            statCardRepairs.Size = new Size(221, 149);
             statCardRepairs.TabIndex = 3;
             // 
             // statCardOccupancy
@@ -186,7 +186,7 @@
             statCardOccupancy.CardNumber = "0 / 0";
             statCardOccupancy.Dock = DockStyle.Fill;
             statCardOccupancy.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardOccupancy.Location = new Point(937, 0);
+            statCardOccupancy.Location = new Point(956, 0);
             statCardOccupancy.Margin = new Padding(8, 0, 17, 0);
             statCardOccupancy.Name = "statCardOccupancy";
             statCardOccupancy.Size = new Size(215, 149);
@@ -224,7 +224,7 @@
             statCardVacant.Location = new Point(17, 0);
             statCardVacant.Margin = new Padding(17, 0, 8, 0);
             statCardVacant.Name = "statCardVacant";
-            statCardVacant.Size = new Size(215, 149);
+            statCardVacant.Size = new Size(212, 149);
             statCardVacant.TabIndex = 0;
             // 
             // statCardCollected
@@ -234,10 +234,10 @@
             statCardCollected.CardNumber = "₱0";
             statCardCollected.Dock = DockStyle.Fill;
             statCardCollected.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardCollected.Location = new Point(247, 0);
+            statCardCollected.Location = new Point(245, 0);
             statCardCollected.Margin = new Padding(8, 0, 8, 0);
             statCardCollected.Name = "statCardCollected";
-            statCardCollected.Size = new Size(215, 149);
+            statCardCollected.Size = new Size(221, 149);
             statCardCollected.TabIndex = 1;
             // 
             // statCardDueSoon
@@ -247,10 +247,10 @@
             statCardDueSoon.CardNumber = "00";
             statCardDueSoon.Dock = DockStyle.Fill;
             statCardDueSoon.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardDueSoon.Location = new Point(477, 0);
+            statCardDueSoon.Location = new Point(482, 0);
             statCardDueSoon.Margin = new Padding(8, 0, 8, 0);
             statCardDueSoon.Name = "statCardDueSoon";
-            statCardDueSoon.Size = new Size(215, 149);
+            statCardDueSoon.Size = new Size(221, 149);
             statCardDueSoon.TabIndex = 2;
             // 
             // statCardExpiring
@@ -260,10 +260,10 @@
             statCardExpiring.CardNumber = "00";
             statCardExpiring.Dock = DockStyle.Fill;
             statCardExpiring.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardExpiring.Location = new Point(707, 0);
+            statCardExpiring.Location = new Point(719, 0);
             statCardExpiring.Margin = new Padding(8, 0, 8, 0);
             statCardExpiring.Name = "statCardExpiring";
-            statCardExpiring.Size = new Size(215, 149);
+            statCardExpiring.Size = new Size(221, 149);
             statCardExpiring.TabIndex = 3;
             // 
             // statCardUrgent
@@ -273,7 +273,7 @@
             statCardUrgent.CardNumber = "00";
             statCardUrgent.Dock = DockStyle.Fill;
             statCardUrgent.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardUrgent.Location = new Point(937, 0);
+            statCardUrgent.Location = new Point(956, 0);
             statCardUrgent.Margin = new Padding(8, 0, 17, 0);
             statCardUrgent.Name = "statCardUrgent";
             statCardUrgent.Size = new Size(215, 149);
@@ -319,13 +319,13 @@
             dgvOverdue.ColumnHeadersHeight = 44;
             dgvOverdue.Dock = DockStyle.Fill;
             dgvOverdue.GridColor = Color.FromArgb(233, 236, 239);
-            dgvOverdue.Location = new Point(7, 9);
+            dgvOverdue.Location = new Point(11, 15);
             dgvOverdue.Margin = new Padding(0);
             dgvOverdue.Name = "dgvOverdue";
             dgvOverdue.RowHeadersVisible = false;
             dgvOverdue.RowHeadersWidth = 51;
             dgvOverdue.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOverdue.Size = new Size(1146, 759);
+            dgvOverdue.Size = new Size(1138, 747);
             dgvOverdue.TabIndex = 0;
             // 
             // DashboardModule

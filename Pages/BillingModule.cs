@@ -1,11 +1,10 @@
+// Billing page: stat cards and bills table with search and filter; new bill, edit bill (including cancel),
+// record a payment, and view bill details.
+
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
 using PMS_v1.ExceptionHandler;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
 using System.Globalization;
-using System.Windows.Forms;
 
 namespace PMS_v1.Pages
 {
@@ -152,10 +151,6 @@ namespace PMS_v1.Pages
             }
         }
 
-        private void statCardPartiallyPaid_Load(object sender, EventArgs e)
-        {
-        }
-
         // Load bills into the table
         private void LoadBills()
         {
@@ -211,7 +206,7 @@ namespace PMS_v1.Pages
             ApplyBillFilters();
         }
 
-        // ---------- helpers ----------
+        // Helpers
         private int? SelectedId => dgvBills.CurrentRow?.Tag as int?;
 
         private bool RequireSelection(out int id)
@@ -314,7 +309,7 @@ namespace PMS_v1.Pages
             return null;
         }
 
-        // ---------- CREATE ----------
+        // Create
         private void btnNewBill_Click(object sender, EventArgs e)
         {
             using (var f = new RecordForm(FormMode.New, "Bill", FormDefinitions.Bill()))
@@ -349,7 +344,7 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- UPDATE ----------
+        // Update
         private void mnuEdit_Click(object? sender, EventArgs e) => EditSelected();
         private void btnEditBill_Click(object? sender, EventArgs e) => EditSelected();
 
@@ -426,7 +421,6 @@ namespace PMS_v1.Pages
             }
         }
 
-        // ---------- REFERENCE NO. ----------
         // Reference no. like BT-20261103-0001: mode code, payment date, running number.
         private static readonly Dictionary<string, string> ModeCode = new Dictionary<string, string>
         {
@@ -458,7 +452,6 @@ namespace PMS_v1.Pages
                    next.ToString("D4");
         }
 
-        // ---------- RECORD PAYMENT ----------
         // Each payment is saved as its own row in the payment table. The bill's paid amount,
         // balance and status are worked out from those rows by the v_billing view.
         private void mnuRecordPayment_Click(object? sender, EventArgs e) => btnRecordPayment_Click(sender, e);

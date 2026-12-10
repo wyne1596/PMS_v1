@@ -51,9 +51,10 @@
             pnlFoot.Controls.Add(btnLogout);
             pnlFoot.Controls.Add(btnSettings);
             pnlFoot.Dock = DockStyle.Bottom;
-            pnlFoot.Location = new Point(0, 838);
+            pnlFoot.Location = new Point(0, 629);
+            pnlFoot.Margin = new Padding(3, 2, 3, 2);
             pnlFoot.Name = "pnlFoot";
-            pnlFoot.Size = new Size(95, 187);
+            pnlFoot.Size = new Size(83, 140);
             pnlFoot.TabIndex = 6;
             // 
             // btnLogout
@@ -64,9 +65,10 @@
             btnLogout.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnLogout.ForeColor = Color.White;
             btnLogout.Image = Resources.Resources.icoLogout;
-            btnLogout.Location = new Point(0, 80);
+            btnLogout.Location = new Point(0, 60);
+            btnLogout.Margin = new Padding(3, 2, 3, 2);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(95, 80);
+            btnLogout.Size = new Size(83, 60);
             btnLogout.TabIndex = 8;
             btnLogout.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnLogout.UseVisualStyleBackColor = true;
@@ -80,8 +82,9 @@
             btnSettings.ForeColor = Color.White;
             btnSettings.Image = Resources.Resources.icoSettings;
             btnSettings.Location = new Point(0, 0);
+            btnSettings.Margin = new Padding(3, 2, 3, 2);
             btnSettings.Name = "btnSettings";
-            btnSettings.Size = new Size(95, 80);
+            btnSettings.Size = new Size(83, 60);
             btnSettings.TabIndex = 7;
             btnSettings.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSettings.UseVisualStyleBackColor = true;
@@ -97,10 +100,11 @@
             pnlMenu.Controls.Add(btnUnits);
             pnlMenu.Controls.Add(btnDashboard);
             pnlMenu.Dock = DockStyle.Fill;
-            pnlMenu.Location = new Point(0, 149);
+            pnlMenu.Location = new Point(0, 112);
+            pnlMenu.Margin = new Padding(3, 2, 3, 2);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Padding = new Padding(0, 20, 0, 0);
-            pnlMenu.Size = new Size(95, 689);
+            pnlMenu.Padding = new Padding(0, 15, 0, 0);
+            pnlMenu.Size = new Size(83, 517);
             pnlMenu.TabIndex = 7;
             // 
             // btnReports
@@ -111,9 +115,10 @@
             btnReports.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnReports.ForeColor = Color.White;
             btnReports.Image = Resources.Resources.Reports;
-            btnReports.Location = new Point(0, 500);
+            btnReports.Location = new Point(0, 375);
+            btnReports.Margin = new Padding(3, 2, 3, 2);
             btnReports.Name = "btnReports";
-            btnReports.Size = new Size(95, 80);
+            btnReports.Size = new Size(83, 60);
             btnReports.TabIndex = 6;
             btnReports.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnReports.UseVisualStyleBackColor = true;
@@ -126,9 +131,10 @@
             btnMaintenance.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnMaintenance.ForeColor = Color.White;
             btnMaintenance.Image = Resources.Resources.icoMaintenance;
-            btnMaintenance.Location = new Point(0, 420);
+            btnMaintenance.Location = new Point(0, 315);
+            btnMaintenance.Margin = new Padding(3, 2, 3, 2);
             btnMaintenance.Name = "btnMaintenance";
-            btnMaintenance.Size = new Size(95, 80);
+            btnMaintenance.Size = new Size(83, 60);
             btnMaintenance.TabIndex = 5;
             btnMaintenance.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnMaintenance.UseVisualStyleBackColor = true;
@@ -141,9 +147,10 @@
             btnBilling.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBilling.ForeColor = Color.White;
             btnBilling.Image = Resources.Resources.icoBill;
-            btnBilling.Location = new Point(0, 340);
+            btnBilling.Location = new Point(0, 255);
+            btnBilling.Margin = new Padding(3, 2, 3, 2);
             btnBilling.Name = "btnBilling";
-            btnBilling.Size = new Size(95, 80);
+            btnBilling.Size = new Size(83, 60);
             btnBilling.TabIndex = 3;
             btnBilling.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnBilling.UseVisualStyleBackColor = true;
@@ -156,9 +163,10 @@
             btnLeasing.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnLeasing.ForeColor = Color.White;
             btnLeasing.Image = Resources.Resources.icoLease;
-            btnLeasing.Location = new Point(0, 260);
+            btnLeasing.Location = new Point(0, 195);
+            btnLeasing.Margin = new Padding(3, 2, 3, 2);
             btnLeasing.Name = "btnLeasing";
-            btnLeasing.Size = new Size(95, 80);
+            btnLeasing.Size = new Size(83, 60);
             btnLeasing.TabIndex = 2;
             btnLeasing.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnLeasing.UseVisualStyleBackColor = true;
@@ -170,10 +178,11 @@
             btnResidents.FlatStyle = FlatStyle.Flat;
             btnResidents.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnResidents.ForeColor = Color.White;
-            btnResidents.Image = Resources.Resources.Property;
-            btnResidents.Location = new Point(0, 180);
+            btnResidents.Image = Resources.Resources.icoResidents;
+            btnResidents.Location = new Point(0, 135);
+            btnResidents.Margin = new Padding(3, 2, 3, 2);
             btnResidents.Name = "btnResidents";
-            btnResidents.Size = new Size(95, 80);
+            btnResidents.Size = new Size(83, 60);
             btnResidents.TabIndex = 7;
             btnResidents.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnResidents.UseVisualStyleBackColor = true;
@@ -186,9 +195,10 @@
             btnUnits.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnUnits.ForeColor = Color.White;
             btnUnits.Image = Resources.Resources.Property;
-            btnUnits.Location = new Point(0, 100);
+            btnUnits.Location = new Point(0, 75);
+            btnUnits.Margin = new Padding(3, 2, 3, 2);
             btnUnits.Name = "btnUnits";
-            btnUnits.Size = new Size(95, 80);
+            btnUnits.Size = new Size(83, 60);
             btnUnits.TabIndex = 1;
             btnUnits.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnUnits.UseVisualStyleBackColor = true;
@@ -201,9 +211,10 @@
             btnDashboard.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDashboard.ForeColor = Color.White;
             btnDashboard.Image = Resources.Resources.icoDashboard;
-            btnDashboard.Location = new Point(0, 20);
+            btnDashboard.Location = new Point(0, 15);
+            btnDashboard.Margin = new Padding(3, 2, 3, 2);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(95, 80);
+            btnDashboard.Size = new Size(83, 60);
             btnDashboard.TabIndex = 0;
             btnDashboard.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnDashboard.UseVisualStyleBackColor = true;
@@ -214,9 +225,10 @@
             pnlDivider.BackgroundImage = Resources.Resources.navDividerCompact;
             pnlDivider.BackgroundImageLayout = ImageLayout.Center;
             pnlDivider.Dock = DockStyle.Top;
-            pnlDivider.Location = new Point(0, 109);
+            pnlDivider.Location = new Point(0, 82);
+            pnlDivider.Margin = new Padding(3, 2, 3, 2);
             pnlDivider.Name = "pnlDivider";
-            pnlDivider.Size = new Size(95, 40);
+            pnlDivider.Size = new Size(83, 30);
             pnlDivider.TabIndex = 5;
             // 
             // pnlHead
@@ -226,13 +238,14 @@
             pnlHead.BackgroundImageLayout = ImageLayout.Center;
             pnlHead.Dock = DockStyle.Top;
             pnlHead.Location = new Point(0, 0);
+            pnlHead.Margin = new Padding(3, 2, 3, 2);
             pnlHead.Name = "pnlHead";
-            pnlHead.Size = new Size(95, 109);
+            pnlHead.Size = new Size(83, 82);
             pnlHead.TabIndex = 4;
             // 
             // SideMenuCompact
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.SteelBlue;
             BackgroundImageLayout = ImageLayout.Stretch;
@@ -241,8 +254,9 @@
             Controls.Add(pnlDivider);
             Controls.Add(pnlHead);
             DoubleBuffered = true;
+            Margin = new Padding(3, 2, 3, 2);
             Name = "SideMenuCompact";
-            Size = new Size(95, 1025);
+            Size = new Size(83, 769);
             pnlFoot.ResumeLayout(false);
             pnlMenu.ResumeLayout(false);
             ResumeLayout(false);

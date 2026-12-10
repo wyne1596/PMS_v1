@@ -58,13 +58,14 @@ namespace PMS_v1.Pages
             tlpMain.Controls.Add(roundedPanelTable, 0, 3);
             tlpMain.Dock = DockStyle.Fill;
             tlpMain.Location = new Point(0, 0);
+            tlpMain.Margin = new Padding(3, 2, 3, 2);
             tlpMain.Name = "tlpMain";
             tlpMain.RowCount = 4;
             tlpMain.RowStyles.Add(new RowStyle());
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 155F));
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMain.Size = new Size(1314, 1251);
+            tlpMain.Size = new Size(1150, 938);
             tlpMain.TabIndex = 0;
             // 
             // pnlHeader
@@ -74,10 +75,11 @@ namespace PMS_v1.Pages
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Controls.Add(lblBreadcrumb);
             pnlHeader.Dock = DockStyle.Fill;
-            pnlHeader.Location = new Point(3, 3);
+            pnlHeader.Location = new Point(3, 2);
+            pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Padding = new Padding(15, 0, 0, 0);
-            pnlHeader.Size = new Size(1308, 68);
+            pnlHeader.Padding = new Padding(13, 0, 0, 0);
+            pnlHeader.Size = new Size(1144, 53);
             pnlHeader.TabIndex = 0;
             // 
             // lblTitle
@@ -86,9 +88,9 @@ namespace PMS_v1.Pages
             lblTitle.Dock = DockStyle.Top;
             lblTitle.Font = new Font("Century Gothic", 18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(33, 37, 41);
-            lblTitle.Location = new Point(15, 31);
+            lblTitle.Location = new Point(13, 25);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(152, 37);
+            lblTitle.Size = new Size(121, 28);
             lblTitle.TabIndex = 1;
             lblTitle.Text = "Residents";
             // 
@@ -98,10 +100,10 @@ namespace PMS_v1.Pages
             lblBreadcrumb.Dock = DockStyle.Top;
             lblBreadcrumb.Font = new Font("Century Gothic", 8.5F);
             lblBreadcrumb.ForeColor = Color.FromArgb(108, 117, 125);
-            lblBreadcrumb.Location = new Point(15, 0);
+            lblBreadcrumb.Location = new Point(13, 0);
             lblBreadcrumb.Name = "lblBreadcrumb";
-            lblBreadcrumb.Padding = new Padding(3, 0, 0, 11);
-            lblBreadcrumb.Size = new Size(138, 31);
+            lblBreadcrumb.Padding = new Padding(3, 0, 0, 8);
+            lblBreadcrumb.Size = new Size(113, 25);
             lblBreadcrumb.TabIndex = 0;
             lblBreadcrumb.Text = "Home / Residents";
             // 
@@ -117,63 +119,68 @@ namespace PMS_v1.Pages
             tlpMetrics.Controls.Add(statCardNoLease, 2, 0);
             tlpMetrics.Controls.Add(statCardNew, 3, 0);
             tlpMetrics.Dock = DockStyle.Fill;
-            tlpMetrics.Location = new Point(3, 77);
+            tlpMetrics.Location = new Point(3, 59);
+            tlpMetrics.Margin = new Padding(3, 2, 3, 2);
             tlpMetrics.Name = "tlpMetrics";
             tlpMetrics.RowCount = 1;
             tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMetrics.Size = new Size(1308, 149);
+            tlpMetrics.Size = new Size(1144, 112);
             tlpMetrics.TabIndex = 1;
             // 
             // statCardTotal
             // 
+            statCardTotal.BackgroundImage = Resources.Resources.TotalResidents;
             statCardTotal.CardCaption = "Total Residents";
-            statCardTotal.CardIcon = null;
+            statCardTotal.CardIcon = Resources.Resources.TotalResidents;
             statCardTotal.CardNumber = "00";
             statCardTotal.Dock = DockStyle.Fill;
             statCardTotal.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardTotal.Location = new Point(15, 0);
-            statCardTotal.Margin = new Padding(15, 0, 7, 0);
+            statCardTotal.Location = new Point(13, 0);
+            statCardTotal.Margin = new Padding(13, 0, 6, 0);
             statCardTotal.Name = "statCardTotal";
-            statCardTotal.Size = new Size(305, 149);
+            statCardTotal.Size = new Size(267, 112);
             statCardTotal.TabIndex = 0;
             // 
             // statCardWithLease
             // 
+            statCardWithLease.BackgroundImage = Resources.Resources.ActiveLease;
             statCardWithLease.CardCaption = "With Active Lease";
-            statCardWithLease.CardIcon = null;
+            statCardWithLease.CardIcon = Resources.Resources.ActiveLease;
             statCardWithLease.CardNumber = "00";
             statCardWithLease.Dock = DockStyle.Fill;
             statCardWithLease.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardWithLease.Location = new Point(334, 0);
-            statCardWithLease.Margin = new Padding(7, 0, 7, 0);
+            statCardWithLease.Location = new Point(292, 0);
+            statCardWithLease.Margin = new Padding(6, 0, 6, 0);
             statCardWithLease.Name = "statCardWithLease";
-            statCardWithLease.Size = new Size(313, 149);
+            statCardWithLease.Size = new Size(274, 112);
             statCardWithLease.TabIndex = 1;
             // 
             // statCardNoLease
             // 
+            statCardNoLease.BackgroundImage = Resources.Resources.NoActiveLease;
             statCardNoLease.CardCaption = "No Active Lease";
-            statCardNoLease.CardIcon = null;
+            statCardNoLease.CardIcon = Resources.Resources.NoActiveLease;
             statCardNoLease.CardNumber = "00";
             statCardNoLease.Dock = DockStyle.Fill;
             statCardNoLease.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardNoLease.Location = new Point(661, 0);
-            statCardNoLease.Margin = new Padding(7, 0, 7, 0);
+            statCardNoLease.Location = new Point(578, 0);
+            statCardNoLease.Margin = new Padding(6, 0, 6, 0);
             statCardNoLease.Name = "statCardNoLease";
-            statCardNoLease.Size = new Size(313, 149);
+            statCardNoLease.Size = new Size(274, 112);
             statCardNoLease.TabIndex = 2;
             // 
             // statCardNew
             // 
+            statCardNew.BackgroundImage = Resources.Resources.AddedResidents;
             statCardNew.CardCaption = "Added This Month";
-            statCardNew.CardIcon = null;
+            statCardNew.CardIcon = Resources.Resources.AddedResidents;
             statCardNew.CardNumber = "00";
             statCardNew.Dock = DockStyle.Fill;
             statCardNew.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardNew.Location = new Point(988, 0);
-            statCardNew.Margin = new Padding(7, 0, 15, 0);
+            statCardNew.Location = new Point(864, 0);
+            statCardNew.Margin = new Padding(6, 0, 13, 0);
             statCardNew.Name = "statCardNew";
-            statCardNew.Size = new Size(305, 149);
+            statCardNew.Size = new Size(267, 112);
             statCardNew.TabIndex = 3;
             // 
             // pnlActions
@@ -185,10 +192,10 @@ namespace PMS_v1.Pages
             pnlActions.Controls.Add(btnDeleteResident);
             pnlActions.Controls.Add(btnViewHistory);
             pnlActions.Dock = DockStyle.Fill;
-            pnlActions.Location = new Point(15, 232);
-            pnlActions.Margin = new Padding(15, 3, 15, 3);
+            pnlActions.Location = new Point(13, 175);
+            pnlActions.Margin = new Padding(13, 2, 13, 2);
             pnlActions.Name = "pnlActions";
-            pnlActions.Size = new Size(1284, 90);
+            pnlActions.Size = new Size(1124, 68);
             pnlActions.TabIndex = 2;
             // 
             // txtSearch
@@ -196,10 +203,9 @@ namespace PMS_v1.Pages
             txtSearch.CueHint.Color1 = Color.FromArgb(125, 130, 134);
             txtSearch.CueHint.CueHintText = "⌕  Search resident, contact or email...";
             txtSearch.CueHint.Font = new Font("Century Gothic", 8.5F);
-            txtSearch.Location = new Point(0, 23);
-            txtSearch.Margin = new Padding(3, 4, 3, 4);
+            txtSearch.Location = new Point(0, 17);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(499, 35);
+            txtSearch.Size = new Size(437, 31);
             txtSearch.StateCommon.Back.Color1 = Color.White;
             txtSearch.StateCommon.Border.Color1 = Color.FromArgb(222, 226, 230);
             txtSearch.StateCommon.Border.Rounding = 12F;
@@ -208,10 +214,9 @@ namespace PMS_v1.Pages
             // cmbFilter
             // 
             cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilter.Location = new Point(509, 23);
-            cmbFilter.Margin = new Padding(3, 4, 3, 4);
+            cmbFilter.Location = new Point(445, 17);
             cmbFilter.Name = "cmbFilter";
-            cmbFilter.Size = new Size(171, 34);
+            cmbFilter.Size = new Size(150, 30);
             cmbFilter.StateCommon.ComboBox.Back.Color1 = Color.White;
             cmbFilter.StateCommon.ComboBox.Border.Color1 = Color.FromArgb(222, 226, 230);
             cmbFilter.StateCommon.ComboBox.Border.Rounding = 12F;
@@ -219,10 +224,9 @@ namespace PMS_v1.Pages
             // 
             // btnNewResident
             // 
-            btnNewResident.Location = new Point(1084, 20);
-            btnNewResident.Margin = new Padding(3, 4, 3, 4);
+            btnNewResident.Location = new Point(948, 15);
             btnNewResident.Name = "btnNewResident";
-            btnNewResident.Size = new Size(190, 53);
+            btnNewResident.Size = new Size(166, 40);
             btnNewResident.StateCommon.Back.Color1 = Color.FromArgb(141, 198, 63);
             btnNewResident.StateCommon.Back.Color2 = Color.FromArgb(91, 154, 42);
             btnNewResident.StateCommon.Back.ColorAngle = 90F;
@@ -237,9 +241,10 @@ namespace PMS_v1.Pages
             // 
             // btnEditResident
             // 
-            btnEditResident.Location = new Point(846, 20);
+            btnEditResident.Location = new Point(740, 15);
+            btnEditResident.Margin = new Padding(3, 2, 3, 2);
             btnEditResident.Name = "btnEditResident";
-            btnEditResident.Size = new Size(110, 53);
+            btnEditResident.Size = new Size(96, 40);
             btnEditResident.StateCommon.Back.Color1 = Color.FromArgb(74, 151, 196);
             btnEditResident.StateCommon.Back.Color2 = Color.FromArgb(52, 120, 165);
             btnEditResident.StateCommon.Back.ColorAngle = 90F;
@@ -254,9 +259,10 @@ namespace PMS_v1.Pages
             // 
             // btnDeleteResident
             // 
-            btnDeleteResident.Location = new Point(962, 20);
+            btnDeleteResident.Location = new Point(842, 15);
+            btnDeleteResident.Margin = new Padding(3, 2, 3, 2);
             btnDeleteResident.Name = "btnDeleteResident";
-            btnDeleteResident.Size = new Size(110, 53);
+            btnDeleteResident.Size = new Size(96, 40);
             btnDeleteResident.StateCommon.Back.Color1 = Color.FromArgb(226, 92, 88);
             btnDeleteResident.StateCommon.Back.Color2 = Color.FromArgb(192, 57, 53);
             btnDeleteResident.StateCommon.Back.ColorAngle = 90F;
@@ -271,9 +277,10 @@ namespace PMS_v1.Pages
             // 
             // btnViewHistory
             // 
-            btnViewHistory.Location = new Point(690, 20);
+            btnViewHistory.Location = new Point(604, 15);
+            btnViewHistory.Margin = new Padding(3, 2, 3, 2);
             btnViewHistory.Name = "btnViewHistory";
-            btnViewHistory.Size = new Size(150, 53);
+            btnViewHistory.Size = new Size(131, 40);
             btnViewHistory.StateCommon.Back.Color1 = Color.FromArgb(74, 151, 196);
             btnViewHistory.StateCommon.Back.Color2 = Color.FromArgb(52, 120, 165);
             btnViewHistory.StateCommon.Back.ColorAngle = 90F;
@@ -293,14 +300,14 @@ namespace PMS_v1.Pages
             roundedPanelTable.BorderRadius = 10;
             roundedPanelTable.Controls.Add(dgvResidents);
             roundedPanelTable.Dock = DockStyle.Fill;
-            roundedPanelTable.Location = new Point(15, 328);
-            roundedPanelTable.Margin = new Padding(15, 3, 15, 3);
+            roundedPanelTable.Location = new Point(13, 247);
+            roundedPanelTable.Margin = new Padding(13, 2, 13, 2);
             roundedPanelTable.Name = "roundedPanelTable";
-            roundedPanelTable.Padding = new Padding(6, 7, 6, 7);
+            roundedPanelTable.Padding = new Padding(5, 5, 5, 5);
             roundedPanelTable.ShadowColor = Color.Black;
             roundedPanelTable.ShadowOpacity = 28;
             roundedPanelTable.ShadowSize = 4;
-            roundedPanelTable.Size = new Size(1284, 920);
+            roundedPanelTable.Size = new Size(1124, 689);
             roundedPanelTable.TabIndex = 3;
             // 
             // dgvResidents
@@ -312,13 +319,13 @@ namespace PMS_v1.Pages
             dgvResidents.ContextMenuStrip = ctxRow;
             dgvResidents.Dock = DockStyle.Fill;
             dgvResidents.GridColor = Color.FromArgb(233, 236, 239);
-            dgvResidents.Location = new Point(10, 13);
+            dgvResidents.Location = new Point(9, 11);
             dgvResidents.Margin = new Padding(0);
             dgvResidents.Name = "dgvResidents";
             dgvResidents.RowHeadersVisible = false;
             dgvResidents.RowHeadersWidth = 51;
             dgvResidents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvResidents.Size = new Size(1264, 894);
+            dgvResidents.Size = new Size(1106, 667);
             dgvResidents.TabIndex = 0;
             // 
             // ctxRow
@@ -327,38 +334,37 @@ namespace PMS_v1.Pages
             ctxRow.ImageScalingSize = new Size(20, 20);
             ctxRow.Items.AddRange(new ToolStripItem[] { mnuHistory, mnuEdit, mnuDelete });
             ctxRow.Name = "ctxRow";
-            ctxRow.Size = new Size(168, 76);
+            ctxRow.Size = new Size(149, 70);
             // 
             // mnuHistory
             // 
             mnuHistory.Name = "mnuHistory";
-            mnuHistory.Size = new Size(167, 24);
+            mnuHistory.Size = new Size(148, 22);
             mnuHistory.Text = "View History";
             mnuHistory.Click += mnuHistory_Click;
             // 
             // mnuEdit
             // 
             mnuEdit.Name = "mnuEdit";
-            mnuEdit.Size = new Size(167, 24);
+            mnuEdit.Size = new Size(148, 22);
             mnuEdit.Text = "Edit";
             mnuEdit.Click += mnuEdit_Click;
             // 
             // mnuDelete
             // 
             mnuDelete.Name = "mnuDelete";
-            mnuDelete.Size = new Size(167, 24);
+            mnuDelete.Size = new Size(148, 22);
             mnuDelete.Text = "Delete";
             mnuDelete.Click += mnuDelete_Click;
             // 
             // ResidentsModule
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(237, 240, 241);
             Controls.Add(tlpMain);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentsModule";
-            Size = new Size(1314, 1251);
+            Size = new Size(1150, 938);
             tlpMain.ResumeLayout(false);
             tlpMain.PerformLayout();
             pnlHeader.ResumeLayout(false);

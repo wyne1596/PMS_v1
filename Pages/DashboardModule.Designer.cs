@@ -56,14 +56,15 @@
             tlpMain.Controls.Add(roundedPanelTable, 0, 4);
             tlpMain.Dock = DockStyle.Fill;
             tlpMain.Location = new Point(0, 0);
+            tlpMain.Margin = new Padding(3, 2, 3, 2);
             tlpMain.Name = "tlpMain";
             tlpMain.RowCount = 5;
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 75F));
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 155F));
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 155F));
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 37F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 28F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMain.Size = new Size(1194, 1207);
+            tlpMain.Size = new Size(1045, 905);
             tlpMain.TabIndex = 0;
             // 
             // pnlHeader
@@ -72,10 +73,11 @@
             pnlHeader.Controls.Add(lblGreeting);
             pnlHeader.Controls.Add(lblWelcome);
             pnlHeader.Dock = DockStyle.Fill;
-            pnlHeader.Location = new Point(3, 3);
+            pnlHeader.Location = new Point(3, 2);
+            pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Padding = new Padding(15, 0, 0, 0);
-            pnlHeader.Size = new Size(1188, 69);
+            pnlHeader.Padding = new Padding(13, 0, 0, 0);
+            pnlHeader.Size = new Size(1039, 52);
             pnlHeader.TabIndex = 0;
             // 
             // lblGreeting
@@ -85,9 +87,9 @@
             lblGreeting.Dock = DockStyle.Top;
             lblGreeting.Font = new Font("Century Gothic", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGreeting.ForeColor = Color.FromArgb(51, 51, 51);
-            lblGreeting.Location = new Point(15, 31);
+            lblGreeting.Location = new Point(13, 25);
             lblGreeting.Name = "lblGreeting";
-            lblGreeting.Size = new Size(165, 34);
+            lblGreeting.Size = new Size(128, 26);
             lblGreeting.TabIndex = 1;
             lblGreeting.Text = "Hello, User!";
             // 
@@ -98,10 +100,10 @@
             lblWelcome.Dock = DockStyle.Top;
             lblWelcome.Font = new Font("Century Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(108, 117, 125);
-            lblWelcome.Location = new Point(15, 0);
+            lblWelcome.Location = new Point(13, 0);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Padding = new Padding(3, 0, 0, 11);
-            lblWelcome.Size = new Size(218, 31);
+            lblWelcome.Padding = new Padding(3, 0, 0, 8);
+            lblWelcome.Size = new Size(179, 25);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Welcome to the dashboard.";
             // 
@@ -120,11 +122,12 @@
             tlpMetrics.Controls.Add(statCardRepairs, 3, 0);
             tlpMetrics.Controls.Add(statCardOccupancy, 4, 0);
             tlpMetrics.Dock = DockStyle.Fill;
-            tlpMetrics.Location = new Point(3, 78);
+            tlpMetrics.Location = new Point(3, 58);
+            tlpMetrics.Margin = new Padding(3, 2, 3, 2);
             tlpMetrics.Name = "tlpMetrics";
             tlpMetrics.RowCount = 1;
             tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMetrics.Size = new Size(1188, 149);
+            tlpMetrics.Size = new Size(1039, 112);
             tlpMetrics.TabIndex = 1;
             // 
             // statCardUnpaid
@@ -134,10 +137,10 @@
             statCardUnpaid.CardNumber = "₱0";
             statCardUnpaid.Dock = DockStyle.Fill;
             statCardUnpaid.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardUnpaid.Location = new Point(17, 0);
-            statCardUnpaid.Margin = new Padding(17, 0, 8, 0);
+            statCardUnpaid.Location = new Point(15, 0);
+            statCardUnpaid.Margin = new Padding(15, 0, 7, 0);
             statCardUnpaid.Name = "statCardUnpaid";
-            statCardUnpaid.Size = new Size(212, 149);
+            statCardUnpaid.Size = new Size(185, 112);
             statCardUnpaid.TabIndex = 0;
             // 
             // statCardExpired
@@ -147,10 +150,10 @@
             statCardExpired.CardNumber = "00";
             statCardExpired.Dock = DockStyle.Fill;
             statCardExpired.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardExpired.Location = new Point(245, 0);
-            statCardExpired.Margin = new Padding(8, 0, 8, 0);
+            statCardExpired.Location = new Point(214, 0);
+            statCardExpired.Margin = new Padding(7, 0, 7, 0);
             statCardExpired.Name = "statCardExpired";
-            statCardExpired.Size = new Size(221, 149);
+            statCardExpired.Size = new Size(193, 112);
             statCardExpired.TabIndex = 1;
             // 
             // statCardOverdue
@@ -160,10 +163,10 @@
             statCardOverdue.CardNumber = "00";
             statCardOverdue.Dock = DockStyle.Fill;
             statCardOverdue.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardOverdue.Location = new Point(482, 0);
-            statCardOverdue.Margin = new Padding(8, 0, 8, 0);
+            statCardOverdue.Location = new Point(421, 0);
+            statCardOverdue.Margin = new Padding(7, 0, 7, 0);
             statCardOverdue.Name = "statCardOverdue";
-            statCardOverdue.Size = new Size(221, 149);
+            statCardOverdue.Size = new Size(193, 112);
             statCardOverdue.TabIndex = 2;
             // 
             // statCardRepairs
@@ -173,23 +176,23 @@
             statCardRepairs.CardNumber = "00";
             statCardRepairs.Dock = DockStyle.Fill;
             statCardRepairs.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardRepairs.Location = new Point(719, 0);
-            statCardRepairs.Margin = new Padding(8, 0, 8, 0);
+            statCardRepairs.Location = new Point(628, 0);
+            statCardRepairs.Margin = new Padding(7, 0, 7, 0);
             statCardRepairs.Name = "statCardRepairs";
-            statCardRepairs.Size = new Size(221, 149);
+            statCardRepairs.Size = new Size(193, 112);
             statCardRepairs.TabIndex = 3;
             // 
             // statCardOccupancy
             // 
             statCardOccupancy.CardCaption = "Occupancy";
-            statCardOccupancy.CardIcon = Resources.Resources.OccupiedUnit;
+            statCardOccupancy.CardIcon = Resources.Resources.Occupancy;
             statCardOccupancy.CardNumber = "0 / 0";
             statCardOccupancy.Dock = DockStyle.Fill;
             statCardOccupancy.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardOccupancy.Location = new Point(956, 0);
-            statCardOccupancy.Margin = new Padding(8, 0, 17, 0);
+            statCardOccupancy.Location = new Point(835, 0);
+            statCardOccupancy.Margin = new Padding(7, 0, 15, 0);
             statCardOccupancy.Name = "statCardOccupancy";
-            statCardOccupancy.Size = new Size(215, 149);
+            statCardOccupancy.Size = new Size(189, 112);
             statCardOccupancy.TabIndex = 4;
             // 
             // tlpMetrics2
@@ -207,11 +210,12 @@
             tlpMetrics2.Controls.Add(statCardExpiring, 3, 0);
             tlpMetrics2.Controls.Add(statCardUrgent, 4, 0);
             tlpMetrics2.Dock = DockStyle.Fill;
-            tlpMetrics2.Location = new Point(3, 233);
+            tlpMetrics2.Location = new Point(3, 174);
+            tlpMetrics2.Margin = new Padding(3, 2, 3, 2);
             tlpMetrics2.Name = "tlpMetrics2";
             tlpMetrics2.RowCount = 1;
             tlpMetrics2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMetrics2.Size = new Size(1188, 149);
+            tlpMetrics2.Size = new Size(1039, 112);
             tlpMetrics2.TabIndex = 2;
             // 
             // statCardVacant
@@ -221,23 +225,23 @@
             statCardVacant.CardNumber = "00";
             statCardVacant.Dock = DockStyle.Fill;
             statCardVacant.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardVacant.Location = new Point(17, 0);
-            statCardVacant.Margin = new Padding(17, 0, 8, 0);
+            statCardVacant.Location = new Point(15, 0);
+            statCardVacant.Margin = new Padding(15, 0, 7, 0);
             statCardVacant.Name = "statCardVacant";
-            statCardVacant.Size = new Size(212, 149);
+            statCardVacant.Size = new Size(185, 112);
             statCardVacant.TabIndex = 0;
             // 
             // statCardCollected
             // 
             statCardCollected.CardCaption = "Collected This Month";
-            statCardCollected.CardIcon = Resources.Resources.PaidBills;
+            statCardCollected.CardIcon = Resources.Resources.RentCollected;
             statCardCollected.CardNumber = "₱0";
             statCardCollected.Dock = DockStyle.Fill;
             statCardCollected.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardCollected.Location = new Point(245, 0);
-            statCardCollected.Margin = new Padding(8, 0, 8, 0);
+            statCardCollected.Location = new Point(214, 0);
+            statCardCollected.Margin = new Padding(7, 0, 7, 0);
             statCardCollected.Name = "statCardCollected";
-            statCardCollected.Size = new Size(221, 149);
+            statCardCollected.Size = new Size(193, 112);
             statCardCollected.TabIndex = 1;
             // 
             // statCardDueSoon
@@ -247,36 +251,36 @@
             statCardDueSoon.CardNumber = "00";
             statCardDueSoon.Dock = DockStyle.Fill;
             statCardDueSoon.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardDueSoon.Location = new Point(482, 0);
-            statCardDueSoon.Margin = new Padding(8, 0, 8, 0);
+            statCardDueSoon.Location = new Point(421, 0);
+            statCardDueSoon.Margin = new Padding(7, 0, 7, 0);
             statCardDueSoon.Name = "statCardDueSoon";
-            statCardDueSoon.Size = new Size(221, 149);
+            statCardDueSoon.Size = new Size(193, 112);
             statCardDueSoon.TabIndex = 2;
             // 
             // statCardExpiring
             // 
             statCardExpiring.CardCaption = "Expiring in 30 Days";
-            statCardExpiring.CardIcon = Resources.Resources.Clock;
+            statCardExpiring.CardIcon = Resources.Resources.Expiring30Days;
             statCardExpiring.CardNumber = "00";
             statCardExpiring.Dock = DockStyle.Fill;
             statCardExpiring.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardExpiring.Location = new Point(719, 0);
-            statCardExpiring.Margin = new Padding(8, 0, 8, 0);
+            statCardExpiring.Location = new Point(628, 0);
+            statCardExpiring.Margin = new Padding(7, 0, 7, 0);
             statCardExpiring.Name = "statCardExpiring";
-            statCardExpiring.Size = new Size(221, 149);
+            statCardExpiring.Size = new Size(193, 112);
             statCardExpiring.TabIndex = 3;
             // 
             // statCardUrgent
             // 
             statCardUrgent.CardCaption = "Urgent Repairs";
-            statCardUrgent.CardIcon = Resources.Resources.UnderMaintenance;
+            statCardUrgent.CardIcon = Resources.Resources.UrgentRepairs;
             statCardUrgent.CardNumber = "00";
             statCardUrgent.Dock = DockStyle.Fill;
             statCardUrgent.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardUrgent.Location = new Point(956, 0);
-            statCardUrgent.Margin = new Padding(8, 0, 17, 0);
+            statCardUrgent.Location = new Point(835, 0);
+            statCardUrgent.Margin = new Padding(7, 0, 15, 0);
             statCardUrgent.Name = "statCardUrgent";
-            statCardUrgent.Size = new Size(215, 149);
+            statCardUrgent.Size = new Size(189, 112);
             statCardUrgent.TabIndex = 4;
             // 
             // lblNeedsAttention
@@ -285,11 +289,11 @@
             lblNeedsAttention.Dock = DockStyle.Fill;
             lblNeedsAttention.Font = new Font("Century Gothic", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNeedsAttention.ForeColor = Color.FromArgb(51, 51, 51);
-            lblNeedsAttention.Location = new Point(0, 385);
+            lblNeedsAttention.Location = new Point(0, 288);
             lblNeedsAttention.Margin = new Padding(0);
             lblNeedsAttention.Name = "lblNeedsAttention";
-            lblNeedsAttention.Padding = new Padding(15, 0, 0, 0);
-            lblNeedsAttention.Size = new Size(1194, 37);
+            lblNeedsAttention.Padding = new Padding(13, 0, 0, 0);
+            lblNeedsAttention.Size = new Size(1045, 28);
             lblNeedsAttention.TabIndex = 3;
             lblNeedsAttention.Text = "Needs Attention";
             lblNeedsAttention.TextAlign = ContentAlignment.BottomLeft;
@@ -301,14 +305,14 @@
             roundedPanelTable.BorderRadius = 10;
             roundedPanelTable.Controls.Add(dgvOverdue);
             roundedPanelTable.Dock = DockStyle.Fill;
-            roundedPanelTable.Location = new Point(17, 426);
-            roundedPanelTable.Margin = new Padding(17, 4, 17, 4);
+            roundedPanelTable.Location = new Point(15, 319);
+            roundedPanelTable.Margin = new Padding(15, 3, 15, 3);
             roundedPanelTable.Name = "roundedPanelTable";
-            roundedPanelTable.Padding = new Padding(7, 9, 7, 9);
+            roundedPanelTable.Padding = new Padding(6, 7, 6, 7);
             roundedPanelTable.ShadowColor = Color.Black;
             roundedPanelTable.ShadowOpacity = 28;
             roundedPanelTable.ShadowSize = 4;
-            roundedPanelTable.Size = new Size(1160, 777);
+            roundedPanelTable.Size = new Size(1015, 583);
             roundedPanelTable.TabIndex = 4;
             // 
             // dgvOverdue
@@ -319,25 +323,24 @@
             dgvOverdue.ColumnHeadersHeight = 44;
             dgvOverdue.Dock = DockStyle.Fill;
             dgvOverdue.GridColor = Color.FromArgb(233, 236, 239);
-            dgvOverdue.Location = new Point(11, 15);
+            dgvOverdue.Location = new Point(10, 13);
             dgvOverdue.Margin = new Padding(0);
             dgvOverdue.Name = "dgvOverdue";
             dgvOverdue.RowHeadersVisible = false;
             dgvOverdue.RowHeadersWidth = 51;
             dgvOverdue.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOverdue.Size = new Size(1138, 747);
+            dgvOverdue.Size = new Size(995, 557);
             dgvOverdue.TabIndex = 0;
             // 
             // DashboardModule
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(236, 240, 241);
             Controls.Add(tlpMain);
             DoubleBuffered = true;
-            Margin = new Padding(3, 4, 3, 4);
             Name = "DashboardModule";
-            Size = new Size(1194, 1207);
+            Size = new Size(1045, 905);
             tlpMain.ResumeLayout(false);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();

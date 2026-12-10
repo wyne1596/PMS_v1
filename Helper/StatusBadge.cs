@@ -43,7 +43,6 @@ namespace PMS_v1.UserControls
                 ["Terminated"] = Red,
                 ["Locked"] = Red,
                 // inactive
-                ["Canceled"] = Gray,
                 ["Cancelled"] = Gray,
                 ["Closed"] = Gray,
                 ["None"] = Gray,

@@ -66,7 +66,7 @@ namespace PMS_v1.Pages
                         Tenant = Str(r["Tenant"]),
                         Unit = Str(r["UNIT_NO"]),
                         BillType = Str(r["BILL_TYPE"]),
-                        Status = status == "Cancelled" ? "Canceled" : status,   // same spelling as the Billing page
+                        Status = status,
                         BillDate = Convert.ToDateTime(r["BILL_DATE"]),
                         DueDate = Convert.ToDateTime(r["DUE_DATE"]),
                         Amount = Convert.ToDecimal(r["AMOUNT"]),
@@ -123,7 +123,7 @@ namespace PMS_v1.Pages
                 case "Paid": return Color.FromArgb(46, 125, 50);
                 case "Partially Paid": return Color.FromArgb(191, 100, 0);
                 case "Overdue": return Color.FromArgb(198, 40, 40);
-                default: return TextMuted;   // Unpaid, Canceled
+                default: return TextMuted;   // Unpaid, Cancelled
             }
         }
     }

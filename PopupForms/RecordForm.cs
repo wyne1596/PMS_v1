@@ -4,6 +4,7 @@
 #nullable disable
 using System.Text.RegularExpressions;
 using System.ComponentModel;
+using PMS_v1.Helper;
 
 namespace PMS_v1   // kept as PMS_v1 so every page can see it
 {
@@ -371,6 +372,9 @@ namespace PMS_v1   // kept as PMS_v1 so every page can see it
 
         private static void AddRow(TableLayoutPanel table, FormField field, Control input)
         {
+            // Entering a box puts the cursor at the end instead of highlighting all its text
+            HighlightFix.Apply(input);
+
             bool tall = field.Type == FieldType.LongText;
             int row = table.RowCount++;
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, RowFor(field)));
@@ -489,6 +493,31 @@ namespace PMS_v1   // kept as PMS_v1 so every page can see it
             protected override void OnSelectedIndexChanged(EventArgs e)
             {
                 if (quiet == 0) base.OnSelectedIndexChanged(e);
+                if (!ContainsFocus) ClearHighlight();   // set from code, not by the user
+            }
+
+            protected override void OnHandleCreated(EventArgs e)
+            {
+                base.OnHandleCreated(e);
+                ClearHighlight();
+            }
+
+            protected override void OnSelectionChangeCommitted(EventArgs e)
+            {
+                base.OnSelectionChangeCommitted(e);
+                ClearHighlight();   // the user picked an entry
+            }
+
+            // A drop-down combo highlights all its text when an entry is set or picked; this puts the cursor at the end instead
+            private void ClearHighlight()
+            {
+                if (!IsHandleCreated) return;
+                BeginInvoke(new Action(() =>
+                {
+                    if (IsDisposed) return;
+                    SelectionStart = Text.Length;
+                    SelectionLength = 0;
+                }));
             }
 
             protected override void OnTextUpdate(EventArgs e)
@@ -514,6 +543,7 @@ namespace PMS_v1   // kept as PMS_v1 so every page can see it
             {
                 ResolveTyped();
                 base.OnLeave(e);
+                ClearHighlight();
             }
 
             // Selects the list entry that matches the typed text (exact match, or the only entry containing it)

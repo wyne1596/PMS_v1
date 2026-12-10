@@ -2,7 +2,9 @@
 
 using MySql.Data.MySqlClient;
 using PMS_v1.Database;
+using PMS_v1.Forms;
 using PMS_v1.Helper;
+using System.Data;
 
 namespace PMS_v1.Pages
 {
@@ -40,6 +42,16 @@ namespace PMS_v1.Pages
             VisibleChanged += (_, _) => { if (Visible && !DesignMode) Refresh_(); };
             LoadStats();
             LoadUnits();
+            isStaff();
+        }
+
+        private void isStaff()
+        {
+            if (Session.Role == "Staff")
+            {
+                btnNewProperty.Visible = false;
+                mnuEdit.Visible = false;
+            }
         }
 
         private void ConfigureUnitActions()

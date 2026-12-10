@@ -1,5 +1,7 @@
 ﻿// Holds the signed-in user's role and IDs, and the permission checks derived from the role.
 
+using PMS_v1.Forms;
+
 namespace PMS_v1.Helper
 {
     public static class Session

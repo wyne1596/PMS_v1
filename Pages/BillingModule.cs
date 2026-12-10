@@ -40,7 +40,7 @@ namespace PMS_v1.Pages
 
                 // nothing left to collect on a paid or canceled bill
                 string status = dgvBills.CurrentRow?.Cells["Status"].Value?.ToString() ?? string.Empty;
-                mnuRecordPayment.Enabled = status != "Paid" && status != "Canceled";
+                mnuRecordPayment.Enabled = status != "Paid" && status != "Cancelled";
             };
             // Main caches its pages, so reload every time this page is shown (other pages change what it displays)
             VisibleChanged += (_, _) => { if (Visible && !DesignMode) Refresh_(); };
@@ -52,7 +52,7 @@ namespace PMS_v1.Pages
         {
             cmbFilter.Items.AddRange(new object[]
             {
-                "All Statuses", "Paid", "Partially Paid", "Unpaid", "Overdue", "Canceled"
+                "All Statuses", "Paid", "Partially Paid", "Unpaid", "Overdue", "Cancelled"
             });
             cmbFilter.SelectedIndex = 0;
 
@@ -196,7 +196,7 @@ namespace PMS_v1.Pages
                             Peso.Format(reader["AMOUNT_PAID"]),
                             Peso.Format(reader["BALANCE"]),
                             mode.Length == 0 ? "-" : mode,
-                            status == "Cancelled" ? "Canceled" : status);   // keep the page's "Canceled" spelling so the filter matches
+                            status);
 
                         dgvBills.Rows[rowIndex].Tag = Convert.ToInt32(reader["BILLING_ID"]);
                     }

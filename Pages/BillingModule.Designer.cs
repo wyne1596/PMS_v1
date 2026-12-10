@@ -59,13 +59,14 @@ namespace PMS_v1.Pages
             tlpMain.Controls.Add(roundedPanelTable, 0, 3);
             tlpMain.Dock = DockStyle.Fill;
             tlpMain.Location = new Point(0, 0);
+            tlpMain.Margin = new Padding(3, 2, 3, 2);
             tlpMain.Name = "tlpMain";
             tlpMain.RowCount = 4;
             tlpMain.RowStyles.Add(new RowStyle());
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 155F));
-            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlpMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMain.Size = new Size(1314, 1251);
+            tlpMain.Size = new Size(1150, 938);
             tlpMain.TabIndex = 0;
             // 
             // pnlHeader
@@ -75,10 +76,11 @@ namespace PMS_v1.Pages
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Controls.Add(lblBreadcrumb);
             pnlHeader.Dock = DockStyle.Fill;
-            pnlHeader.Location = new Point(3, 3);
+            pnlHeader.Location = new Point(3, 2);
+            pnlHeader.Margin = new Padding(3, 2, 3, 2);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Padding = new Padding(15, 0, 0, 0);
-            pnlHeader.Size = new Size(1308, 68);
+            pnlHeader.Padding = new Padding(13, 0, 0, 0);
+            pnlHeader.Size = new Size(1144, 53);
             pnlHeader.TabIndex = 0;
             // 
             // lblTitle
@@ -87,9 +89,9 @@ namespace PMS_v1.Pages
             lblTitle.Dock = DockStyle.Top;
             lblTitle.Font = new Font("Century Gothic", 18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(33, 37, 41);
-            lblTitle.Location = new Point(15, 31);
+            lblTitle.Location = new Point(13, 25);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(100, 37);
+            lblTitle.Size = new Size(80, 28);
             lblTitle.TabIndex = 1;
             lblTitle.Text = "Billing";
             // 
@@ -99,10 +101,10 @@ namespace PMS_v1.Pages
             lblBreadcrumb.Dock = DockStyle.Top;
             lblBreadcrumb.Font = new Font("Century Gothic", 8.5F);
             lblBreadcrumb.ForeColor = Color.FromArgb(108, 117, 125);
-            lblBreadcrumb.Location = new Point(15, 0);
+            lblBreadcrumb.Location = new Point(13, 0);
             lblBreadcrumb.Name = "lblBreadcrumb";
-            lblBreadcrumb.Padding = new Padding(3, 0, 0, 11);
-            lblBreadcrumb.Size = new Size(110, 31);
+            lblBreadcrumb.Padding = new Padding(3, 0, 0, 8);
+            lblBreadcrumb.Size = new Size(91, 25);
             lblBreadcrumb.TabIndex = 0;
             lblBreadcrumb.Text = "Home / Billing";
             // 
@@ -120,11 +122,12 @@ namespace PMS_v1.Pages
             tlpMetrics.Controls.Add(statCardOverdue, 3, 0);
             tlpMetrics.Controls.Add(statCardCanceled, 4, 0);
             tlpMetrics.Dock = DockStyle.Fill;
-            tlpMetrics.Location = new Point(3, 77);
+            tlpMetrics.Location = new Point(3, 59);
+            tlpMetrics.Margin = new Padding(3, 2, 3, 2);
             tlpMetrics.Name = "tlpMetrics";
             tlpMetrics.RowCount = 1;
             tlpMetrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMetrics.Size = new Size(1308, 149);
+            tlpMetrics.Size = new Size(1144, 112);
             tlpMetrics.TabIndex = 1;
             // 
             // statCardPaid
@@ -135,10 +138,10 @@ namespace PMS_v1.Pages
             statCardPaid.CardNumber = "00";
             statCardPaid.Dock = DockStyle.Fill;
             statCardPaid.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardPaid.Location = new Point(15, 0);
-            statCardPaid.Margin = new Padding(15, 0, 7, 0);
+            statCardPaid.Location = new Point(13, 0);
+            statCardPaid.Margin = new Padding(13, 0, 6, 0);
             statCardPaid.Name = "statCardPaid";
-            statCardPaid.Size = new Size(239, 149);
+            statCardPaid.Size = new Size(209, 112);
             statCardPaid.TabIndex = 0;
             // 
             // statCardPartiallyPaid
@@ -149,10 +152,10 @@ namespace PMS_v1.Pages
             statCardPartiallyPaid.CardNumber = "00";
             statCardPartiallyPaid.Dock = DockStyle.Fill;
             statCardPartiallyPaid.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardPartiallyPaid.Location = new Point(268, 0);
-            statCardPartiallyPaid.Margin = new Padding(7, 0, 7, 0);
+            statCardPartiallyPaid.Location = new Point(234, 0);
+            statCardPartiallyPaid.Margin = new Padding(6, 0, 6, 0);
             statCardPartiallyPaid.Name = "statCardPartiallyPaid";
-            statCardPartiallyPaid.Size = new Size(247, 149);
+            statCardPartiallyPaid.Size = new Size(216, 112);
             statCardPartiallyPaid.TabIndex = 1;
             // 
             // statCardUnpaid
@@ -163,10 +166,10 @@ namespace PMS_v1.Pages
             statCardUnpaid.CardNumber = "00";
             statCardUnpaid.Dock = DockStyle.Fill;
             statCardUnpaid.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardUnpaid.Location = new Point(529, 0);
-            statCardUnpaid.Margin = new Padding(7, 0, 7, 0);
+            statCardUnpaid.Location = new Point(462, 0);
+            statCardUnpaid.Margin = new Padding(6, 0, 6, 0);
             statCardUnpaid.Name = "statCardUnpaid";
-            statCardUnpaid.Size = new Size(247, 149);
+            statCardUnpaid.Size = new Size(216, 112);
             statCardUnpaid.TabIndex = 2;
             // 
             // statCardOverdue
@@ -177,10 +180,10 @@ namespace PMS_v1.Pages
             statCardOverdue.CardNumber = "00";
             statCardOverdue.Dock = DockStyle.Fill;
             statCardOverdue.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardOverdue.Location = new Point(790, 0);
-            statCardOverdue.Margin = new Padding(7, 0, 7, 0);
+            statCardOverdue.Location = new Point(690, 0);
+            statCardOverdue.Margin = new Padding(6, 0, 6, 0);
             statCardOverdue.Name = "statCardOverdue";
-            statCardOverdue.Size = new Size(247, 149);
+            statCardOverdue.Size = new Size(216, 112);
             statCardOverdue.TabIndex = 3;
             // 
             // statCardCanceled
@@ -191,10 +194,10 @@ namespace PMS_v1.Pages
             statCardCanceled.CardNumber = "00";
             statCardCanceled.Dock = DockStyle.Fill;
             statCardCanceled.IconSlotPadding = new Padding(6, 16, 6, 16);
-            statCardCanceled.Location = new Point(1051, 0);
-            statCardCanceled.Margin = new Padding(7, 0, 15, 0);
+            statCardCanceled.Location = new Point(918, 0);
+            statCardCanceled.Margin = new Padding(6, 0, 13, 0);
             statCardCanceled.Name = "statCardCanceled";
-            statCardCanceled.Size = new Size(242, 149);
+            statCardCanceled.Size = new Size(213, 112);
             statCardCanceled.TabIndex = 4;
             // 
             // pnlActions
@@ -206,10 +209,10 @@ namespace PMS_v1.Pages
             pnlActions.Controls.Add(btnViewBill);
             pnlActions.Controls.Add(btnEditBill);
             pnlActions.Dock = DockStyle.Fill;
-            pnlActions.Location = new Point(15, 232);
-            pnlActions.Margin = new Padding(15, 3, 15, 3);
+            pnlActions.Location = new Point(13, 175);
+            pnlActions.Margin = new Padding(13, 2, 13, 2);
             pnlActions.Name = "pnlActions";
-            pnlActions.Size = new Size(1284, 90);
+            pnlActions.Size = new Size(1124, 68);
             pnlActions.TabIndex = 2;
             // 
             // txtSearch
@@ -217,10 +220,9 @@ namespace PMS_v1.Pages
             txtSearch.CueHint.Color1 = Color.FromArgb(125, 130, 134);
             txtSearch.CueHint.CueHintText = "⌕  Search bill or tenant...";
             txtSearch.CueHint.Font = new Font("Century Gothic", 8.5F);
-            txtSearch.Location = new Point(0, 23);
-            txtSearch.Margin = new Padding(3, 4, 3, 4);
+            txtSearch.Location = new Point(0, 17);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(426, 35);
+            txtSearch.Size = new Size(373, 31);
             txtSearch.StateCommon.Back.Color1 = Color.White;
             txtSearch.StateCommon.Border.Color1 = Color.FromArgb(222, 226, 230);
             txtSearch.StateCommon.Border.Rounding = 12F;
@@ -229,10 +231,9 @@ namespace PMS_v1.Pages
             // cmbFilter
             // 
             cmbFilter.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilter.Location = new Point(438, 23);
-            cmbFilter.Margin = new Padding(3, 4, 3, 4);
+            cmbFilter.Location = new Point(383, 17);
             cmbFilter.Name = "cmbFilter";
-            cmbFilter.Size = new Size(171, 34);
+            cmbFilter.Size = new Size(150, 30);
             cmbFilter.StateCommon.ComboBox.Back.Color1 = Color.White;
             cmbFilter.StateCommon.ComboBox.Border.Color1 = Color.FromArgb(222, 226, 230);
             cmbFilter.StateCommon.ComboBox.Border.Rounding = 12F;
@@ -240,10 +241,9 @@ namespace PMS_v1.Pages
             // 
             // btnNewBill
             // 
-            btnNewBill.Location = new Point(1077, 20);
-            btnNewBill.Margin = new Padding(3, 4, 3, 4);
+            btnNewBill.Location = new Point(942, 15);
             btnNewBill.Name = "btnNewBill";
-            btnNewBill.Size = new Size(197, 53);
+            btnNewBill.Size = new Size(172, 40);
             btnNewBill.StateCommon.Back.Color1 = Color.FromArgb(141, 198, 63);
             btnNewBill.StateCommon.Back.Color2 = Color.FromArgb(91, 154, 42);
             btnNewBill.StateCommon.Back.ColorAngle = 90F;
@@ -258,10 +258,9 @@ namespace PMS_v1.Pages
             // 
             // btnRecordPayment
             // 
-            btnRecordPayment.Location = new Point(885, 20);
-            btnRecordPayment.Margin = new Padding(3, 4, 3, 4);
+            btnRecordPayment.Location = new Point(774, 15);
             btnRecordPayment.Name = "btnRecordPayment";
-            btnRecordPayment.Size = new Size(180, 53);
+            btnRecordPayment.Size = new Size(158, 40);
             btnRecordPayment.StateCommon.Back.Color1 = Color.FromArgb(74, 151, 196);
             btnRecordPayment.StateCommon.Back.Color2 = Color.FromArgb(52, 120, 165);
             btnRecordPayment.StateCommon.Back.ColorAngle = 90F;
@@ -276,10 +275,9 @@ namespace PMS_v1.Pages
             // 
             // btnViewBill
             // 
-            btnViewBill.Location = new Point(744, 20);
-            btnViewBill.Margin = new Padding(3, 4, 3, 4);
+            btnViewBill.Location = new Point(651, 15);
             btnViewBill.Name = "btnViewBill";
-            btnViewBill.Size = new Size(130, 53);
+            btnViewBill.Size = new Size(114, 40);
             btnViewBill.StateCommon.Back.Color1 = Color.FromArgb(74, 151, 196);
             btnViewBill.StateCommon.Back.Color2 = Color.FromArgb(52, 120, 165);
             btnViewBill.StateCommon.Back.ColorAngle = 90F;
@@ -294,10 +292,9 @@ namespace PMS_v1.Pages
             // 
             // btnEditBill
             // 
-            btnEditBill.Location = new Point(621, 20);
-            btnEditBill.Margin = new Padding(3, 4, 3, 4);
+            btnEditBill.Location = new Point(543, 15);
             btnEditBill.Name = "btnEditBill";
-            btnEditBill.Size = new Size(110, 53);
+            btnEditBill.Size = new Size(96, 40);
             btnEditBill.StateCommon.Back.Color1 = Color.FromArgb(74, 151, 196);
             btnEditBill.StateCommon.Back.Color2 = Color.FromArgb(52, 120, 165);
             btnEditBill.StateCommon.Back.ColorAngle = 90F;
@@ -317,14 +314,14 @@ namespace PMS_v1.Pages
             roundedPanelTable.BorderRadius = 10;
             roundedPanelTable.Controls.Add(dgvBills);
             roundedPanelTable.Dock = DockStyle.Fill;
-            roundedPanelTable.Location = new Point(15, 328);
-            roundedPanelTable.Margin = new Padding(15, 3, 15, 3);
+            roundedPanelTable.Location = new Point(13, 247);
+            roundedPanelTable.Margin = new Padding(13, 2, 13, 2);
             roundedPanelTable.Name = "roundedPanelTable";
-            roundedPanelTable.Padding = new Padding(6, 7, 6, 7);
+            roundedPanelTable.Padding = new Padding(5, 5, 5, 5);
             roundedPanelTable.ShadowColor = Color.Black;
             roundedPanelTable.ShadowOpacity = 28;
             roundedPanelTable.ShadowSize = 4;
-            roundedPanelTable.Size = new Size(1284, 920);
+            roundedPanelTable.Size = new Size(1124, 689);
             roundedPanelTable.TabIndex = 3;
             // 
             // dgvBills
@@ -336,13 +333,13 @@ namespace PMS_v1.Pages
             dgvBills.ContextMenuStrip = ctxRow;
             dgvBills.Dock = DockStyle.Fill;
             dgvBills.GridColor = Color.FromArgb(233, 236, 239);
-            dgvBills.Location = new Point(10, 13);
+            dgvBills.Location = new Point(9, 11);
             dgvBills.Margin = new Padding(0);
             dgvBills.Name = "dgvBills";
             dgvBills.RowHeadersVisible = false;
             dgvBills.RowHeadersWidth = 51;
             dgvBills.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBills.Size = new Size(1264, 894);
+            dgvBills.Size = new Size(1106, 667);
             dgvBills.TabIndex = 0;
             // 
             // ctxRow
@@ -351,38 +348,37 @@ namespace PMS_v1.Pages
             ctxRow.ImageScalingSize = new Size(20, 20);
             ctxRow.Items.AddRange(new ToolStripItem[] { mnuEdit, mnuRecordPayment, mnuViewBill });
             ctxRow.Name = "ctxRow";
-            ctxRow.Size = new Size(201, 76);
+            ctxRow.Size = new Size(175, 70);
             // 
             // mnuEdit
             // 
             mnuEdit.Name = "mnuEdit";
-            mnuEdit.Size = new Size(200, 24);
+            mnuEdit.Size = new Size(174, 22);
             mnuEdit.Text = "Edit";
             mnuEdit.Click += mnuEdit_Click;
             // 
             // mnuRecordPayment
             // 
             mnuRecordPayment.Name = "mnuRecordPayment";
-            mnuRecordPayment.Size = new Size(200, 24);
+            mnuRecordPayment.Size = new Size(174, 22);
             mnuRecordPayment.Text = "Record Payment";
             mnuRecordPayment.Click += mnuRecordPayment_Click;
             // 
             // mnuViewBill
             // 
             mnuViewBill.Name = "mnuViewBill";
-            mnuViewBill.Size = new Size(200, 24);
+            mnuViewBill.Size = new Size(174, 22);
             mnuViewBill.Text = "View Bill";
             mnuViewBill.Click += mnuViewBill_Click;
             // 
             // BillingModule
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(237, 240, 241);
             Controls.Add(tlpMain);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "BillingModule";
-            Size = new Size(1314, 1251);
+            Size = new Size(1150, 938);
             tlpMain.ResumeLayout(false);
             tlpMain.PerformLayout();
             pnlHeader.ResumeLayout(false);

@@ -298,7 +298,7 @@ namespace PMS_v1.Pages
         // Create
         private void btnNewRequest_Click(object sender, EventArgs e)
         {
-            using (var f = new RecordForm(FormMode.New, "Request", FormDefinitions.Maintenance()))
+            using (var f = new MaintenanceRecordForm(FormMode.New))
             {
                 f.Validator = FormDefinitions.ValidateMaintenance;
                 f.SetOptions("unit", WithFirst("Common area", Lookups.AllUnits()));
@@ -383,7 +383,7 @@ namespace PMS_v1.Pages
                 }
             }
 
-            using (var f = new RecordForm(FormMode.Edit, "Request", FormDefinitions.Maintenance(FormMode.Edit)))
+            using (var f = new MaintenanceRecordForm(FormMode.Edit))
             {
                 f.Validator = FormDefinitions.ValidateMaintenance;
                 f.SetOptions("unit", WithFirst("Common area", Lookups.AllUnits()));

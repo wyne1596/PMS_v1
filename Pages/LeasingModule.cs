@@ -351,8 +351,7 @@ namespace PMS_v1.Pages
             }
 
             // tenant and unit are shown but locked; the start date is locked once the lease is no longer Pending
-            using (var f = new RecordForm(FormMode.Edit, "Lease",
-                FormDefinitions.Lease(FormMode.Edit, startLocked: oldStatus != "Pending")))
+            using (var f = new LeaseRecordForm(FormMode.Edit, startLocked: oldStatus != "Pending"))
             {
                 f.Validator = values => ValidateLeaseEdit(values, id, unitId, oldStatus);
                 f.SetOptions("resident", Lookups.Residents());
@@ -617,7 +616,7 @@ namespace PMS_v1.Pages
 
         private void btnNewLease_Click_1(object sender, EventArgs e)
         {
-            using (var f = new RecordForm(FormMode.New, "Lease", FormDefinitions.Lease()))
+            using (var f = new LeaseRecordForm(FormMode.New))
             {
                 f.Validator = ValidateNewLease;
                 f.SetOptions("unit", Lookups.VacantUnits());       // a list of new ComboItem(unitId, "Unit 101")

@@ -312,7 +312,7 @@ namespace PMS_v1.Pages
         // Create
         private void btnNewBill_Click(object sender, EventArgs e)
         {
-            using (var f = new RecordForm(FormMode.New, "Bill", FormDefinitions.Bill()))
+            using (var f = new BillRecordForm(FormMode.New))
             {
                 f.Validator = x => FormDefinitions.ValidateBill(x) ?? CheckBillAgainstLease(x, 0);
                 f.SetOptions("lease", LeaseItems(null));
@@ -379,7 +379,7 @@ namespace PMS_v1.Pages
                 }
             }
 
-            using (var f = new RecordForm(FormMode.Edit, "Bill", FormDefinitions.Bill(FormMode.Edit)))
+            using (var f = new BillRecordForm(FormMode.Edit))
             {
                 f.Validator = x =>
                     FormDefinitions.ValidateBill(x)
@@ -496,7 +496,7 @@ namespace PMS_v1.Pages
                 return;
             }
 
-            using (var f = new RecordForm(FormMode.New, "Payment", FormDefinitions.Payment()))
+            using (var f = new PaymentRecordForm())
             {
                 f.SetOptions("bill", items);
 

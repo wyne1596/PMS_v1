@@ -236,7 +236,7 @@ namespace PMS_v1.Pages
             if (floor.HasValue) current["floor"] = (decimal)floor.Value;
 
             // an occupied unit's status is set by its lease, so the form locks it
-            using (var f = new RecordForm(FormMode.Edit, "Unit", FormDefinitions.Unit(status == "Occupied")))
+            using (var f = new UnitRecordForm(FormMode.Edit, occupied: status == "Occupied"))
             {
                 f.Validator = FormDefinitions.ValidateUnit;
                 f.SetValues(current);

@@ -202,7 +202,7 @@ namespace PMS_v1.Pages
         // Create
         private void btnNewResident_Click(object sender, EventArgs e)
         {
-            using (var f = new RecordForm(FormMode.New, "Resident", FormDefinitions.Resident()))
+            using (var f = new ResidentRecordForm(FormMode.New))
             {
                 f.Validator = FormDefinitions.ValidateResident;
                 if (f.ShowDialog(this.FindForm()) != DialogResult.OK) return;
@@ -271,7 +271,7 @@ namespace PMS_v1.Pages
                 }
             }
 
-            using (var f = new RecordForm(FormMode.Edit, "Resident", FormDefinitions.Resident()))
+            using (var f = new ResidentRecordForm(FormMode.Edit))
             {
                 f.Validator = FormDefinitions.ValidateResident;
                 f.SetValues(current);                       // DBNull values are skipped
